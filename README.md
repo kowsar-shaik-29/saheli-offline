@@ -1,5 +1,7 @@
 # Saheli Offline
 
+Offline-first women's pregnancy and menstrual health companion.
+
 SAHELI OFFLINE is an offline-first women's health companion built with React, TypeScript, Vite, IndexedDB, and a Progressive Web App service worker. It is an informational self-tracking tool, not a medical device or a substitute for advice from a qualified healthcare professional.
 
 ## Requirements
