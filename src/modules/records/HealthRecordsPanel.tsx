@@ -5,6 +5,7 @@ import { SectionCard } from '../../components/SectionCard';
 import { useSaheliData } from '../../hooks/useSaheliData';
 import { HealthRecordItem } from '../../types';
 import { formatFriendlyDate } from '../../utils/dateUtils';
+import { getTodayIsoDate } from '../pregnancy/pregnancyCalculations';
 
 const CATEGORIES: HealthRecordItem['category'][] = [
   'Checkup Note',
@@ -23,6 +24,7 @@ export const HealthRecordsPanel: React.FC = () => {
   const [category, setCategory] =
     useState<HealthRecordItem['category']>('Personal Log');
   const [summary, setSummary] = useState('');
+
   const categoryLabels: Record<HealthRecordItem['category'], string> = {
     'Checkup Note': t.healthRecords.categoryCheckupNote,
     'Personal Log': t.healthRecords.categoryPersonalLog,
@@ -39,21 +41,24 @@ export const HealthRecordsPanel: React.FC = () => {
         !q ||
         rec.title.toLowerCase().includes(q) ||
         rec.summary.toLowerCase().includes(q);
+
       return matchesCategory && matchesSearch;
     });
   }, [state.records, searchQuery, selectedCategory]);
 
   const handleAddRecord = (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!title.trim() || !summary.trim()) return;
 
     addRecord({
       title: title.trim(),
       category,
-      date: new Date().toISOString().slice(0, 10),
+      date: getTodayIsoDate(),
       summary: summary.trim(),
       tags: ['Local Entry', category],
     });
+
     setTitle('');
     setSummary('');
     setShowForm(false);
@@ -66,6 +71,7 @@ export const HealthRecordsPanel: React.FC = () => {
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rosebrand-50 text-rosebrand-600">
             <FileHeart className="h-6 w-6" aria-hidden="true" />
           </div>
+
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl font-extrabold text-gray-900 sm:text-2xl">
@@ -73,6 +79,7 @@ export const HealthRecordsPanel: React.FC = () => {
               </h1>
               <DemoDataBanner />
             </div>
+
             <p className="mt-0.5 text-xs text-gray-500">
               {t.healthRecords.subtitle}
             </p>
@@ -86,7 +93,9 @@ export const HealthRecordsPanel: React.FC = () => {
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>
-            {showForm ? t.healthRecords.closeForm : t.healthRecords.addSampleNote}
+            {showForm
+              ? t.healthRecords.closeForm
+              : t.healthRecords.addSampleNote}
           </span>
         </button>
       </div>
@@ -105,6 +114,7 @@ export const HealthRecordsPanel: React.FC = () => {
                 >
                   {t.healthRecords.entryTitle}
                 </label>
+
                 <input
                   id="rec-title"
                   type="text"
@@ -115,6 +125,7 @@ export const HealthRecordsPanel: React.FC = () => {
                   className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm focus:border-rosebrand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosebrand-200"
                 />
               </div>
+
               <div>
                 <label
                   htmlFor="rec-cat"
@@ -122,11 +133,14 @@ export const HealthRecordsPanel: React.FC = () => {
                 >
                   {t.healthRecords.category}
                 </label>
+
                 <select
                   id="rec-cat"
                   value={category}
                   onChange={(e) =>
-                    setCategory(e.target.value as HealthRecordItem['category'])
+                    setCategory(
+                      e.target.value as HealthRecordItem['category'],
+                    )
                   }
                   className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm focus:border-rosebrand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosebrand-200"
                 >
@@ -144,8 +158,10 @@ export const HealthRecordsPanel: React.FC = () => {
                 htmlFor="rec-summary"
                 className="mb-1 block text-xs font-semibold text-gray-700"
               >
-                {t.healthRecords.summaryLabel} ({t.healthRecords.summaryWarning})
+                {t.healthRecords.summaryLabel} (
+                {t.healthRecords.summaryWarning})
               </label>
+
               <textarea
                 id="rec-summary"
                 rows={3}
@@ -165,6 +181,7 @@ export const HealthRecordsPanel: React.FC = () => {
               >
                 {t.healthRecords.cancel}
               </button>
+
               <button
                 type="submit"
                 className="rounded-full bg-rosebrand-600 px-5 py-2 text-xs font-semibold text-white hover:bg-rosebrand-700"
@@ -182,6 +199,7 @@ export const HealthRecordsPanel: React.FC = () => {
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
             aria-hidden="true"
           />
+
           <input
             type="search"
             value={searchQuery}
@@ -194,20 +212,24 @@ export const HealthRecordsPanel: React.FC = () => {
 
         <div className="flex flex-wrap gap-1.5">
           {['All', ...CATEGORIES].map((cat, index) => {
-            const selectedValue = index === 0 ? 'All' : CATEGORIES[index - 1];
+            const selectedValue =
+              index === 0 ? 'All' : CATEGORIES[index - 1];
+
             const label =
               index === 0
                 ? t.healthRecords.categoryAll
                 : categoryLabels[CATEGORIES[index - 1]];
+
             const active = selectedCategory === selectedValue;
+
             return (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(selectedValue)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${active
-                    ? 'bg-rosebrand-600 text-white'
-                    : 'border border-gray-200 bg-white text-gray-600 hover:border-rosebrand-200 hover:text-rosebrand-700'
+                  ? 'bg-rosebrand-600 text-white'
+                  : 'border border-gray-200 bg-white text-gray-600 hover:border-rosebrand-200 hover:text-rosebrand-700'
                   }`}
               >
                 {label}
@@ -227,18 +249,26 @@ export const HealthRecordsPanel: React.FC = () => {
               <span className="rounded-full bg-rosebrand-50 px-3 py-1 text-[11px] font-semibold text-rosebrand-700">
                 {categoryLabels[record.category]}
               </span>
+
               <span className="text-xs font-medium text-gray-400">
                 {formatFriendlyDate(record.date)}
               </span>
             </div>
+
             <h2 className="mt-3 text-base font-bold text-gray-900">
               {record.title}
             </h2>
+
             <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
               {record.summary}
             </p>
+
             <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-gray-100 pt-3">
-              <Tag className="h-3.5 w-3.5 text-gray-400" aria-hidden="true" />
+              <Tag
+                className="h-3.5 w-3.5 text-gray-400"
+                aria-hidden="true"
+              />
+
               {record.tags.map((tag) => (
                 <span
                   key={tag}
@@ -260,4 +290,3 @@ export const HealthRecordsPanel: React.FC = () => {
     </div>
   );
 };
-
