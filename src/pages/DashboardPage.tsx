@@ -277,9 +277,11 @@ export const DashboardPage: React.FC = () => {
                 </span>
                 <div>
                   <p className="text-sm font-bold text-gray-900">
-                    Offline Assistant
+                    {t.assistant.shortTitle}
                   </p>
-                  <p className="text-xs text-gray-500">General wellness info</p>
+                  <p className="text-xs text-gray-500">
+                    {t.assistant.subtitleShort}
+                  </p>
                 </div>
               </Link>
             </div>

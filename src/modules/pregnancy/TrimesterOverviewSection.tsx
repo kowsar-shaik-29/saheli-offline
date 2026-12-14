@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalendarCheck, Sparkles } from 'lucide-react';
 import { SectionCard } from '../../components/SectionCard';
+import { useLanguage } from '../../hooks/useLanguage';
 
 interface TrimesterOverviewSectionProps {
   currentTrimester: 1 | 2 | 3;
@@ -8,50 +9,28 @@ interface TrimesterOverviewSectionProps {
   milestoneNote: string;
 }
 
-const TRIMESTER_CARDS: Array<{
-  trimester: 1 | 2 | 3;
-  title: string;
-  weeks: string;
-  summary: string;
-}> = [
-  {
-    trimester: 1,
-    title: 'First Trimester',
-    weeks: 'Weeks 1–13',
-    summary:
-      'Before 14 completed weeks. Focuses on establishing LMP-based estimates, routine antenatal registration, and daily rest.',
-  },
-  {
-    trimester: 2,
-    title: 'Second Trimester',
-    weeks: 'Weeks 14–27',
-    summary:
-      'From 14 weeks up to before 28 weeks. Focuses on steady hydration habits, posture comfort, and scheduled clinic visits.',
-  },
-  {
-    trimester: 3,
-    title: 'Third Trimester',
-    weeks: 'Weeks 28–40',
-    summary:
-      '28 completed weeks onwards. Focuses on regular check-in planning, emergency contact readiness, and comfort breaks.',
-  },
-];
+const TRIMESTER_KEYS = ['first', 'second', 'third'] as const;
 
 export const TrimesterOverviewSection: React.FC<
   TrimesterOverviewSectionProps
 > = ({ currentTrimester, datingMethodLabel, milestoneNote }) => {
+  const { t } = useLanguage();
+  const copy = t.trimesterOverview;
+
   return (
     <SectionCard
-      title="Trimester Overview"
-      subtitle={`Current trimester highlighted using: ${datingMethodLabel}`}
+      title={copy.title}
+      subtitle={copy.subtitle.replace('{method}', datingMethodLabel)}
       icon={<Sparkles className="h-5 w-5" />}
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        {TRIMESTER_CARDS.map((item) => {
-          const isActive = item.trimester === currentTrimester;
+        {TRIMESTER_KEYS.map((key, index) => {
+          const item = copy.cards[key];
+          const trimester = (index + 1) as 1 | 2 | 3;
+          const isActive = trimester === currentTrimester;
           return (
             <div
-              key={item.trimester}
+              key={key}
               aria-current={isActive ? 'step' : undefined}
               className={`rounded-2xl border p-4 transition-all ${
                 isActive
@@ -66,7 +45,7 @@ export const TrimesterOverviewSection: React.FC<
                 <div className="flex items-center gap-1.5">
                   {isActive && (
                     <span className="rounded-full bg-rosebrand-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                      Current
+                      {copy.currentBadge}
                     </span>
                   )}
                   <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-rosebrand-700">
@@ -88,7 +67,7 @@ export const TrimesterOverviewSection: React.FC<
           aria-hidden="true"
         />
         <span>
-          Current Milestone Note: <strong>{milestoneNote}</strong>
+          {copy.milestoneNote}: <strong>{milestoneNote}</strong>
         </span>
       </div>
     </SectionCard>

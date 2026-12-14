@@ -11,6 +11,7 @@ import { calculatePregnancyMetrics } from './pregnancyCalculations';
 export const PregnancyOverviewCard: React.FC = () => {
   const { state } = useSaheliData();
   const { t } = useLanguage();
+  const copy = t.pregnancyOverview;
   const todayIso = useCurrentDateIso();
   const { pregnancy, pregnancyProfile, profile } = state;
   const isHighlighted = profile.activeMode === 'pregnancy';
@@ -34,9 +35,12 @@ export const PregnancyOverviewCard: React.FC = () => {
     : pregnancy.estimatedDueDate;
   const countdownSummary = metrics
     ? metrics.isPastDueDate
-      ? `0 days left (${metrics.daysPastDueDate}d past due)`
-      : `${metrics.daysRemaining} days left`
-    : `${displayDaysLeft} days left`;
+      ? copy.daysLeftPastDue.replace(
+          '{days}',
+          String(metrics.daysPastDueDate)
+        )
+      : copy.daysLeft.replace('{days}', String(metrics.daysRemaining))
+    : copy.daysLeft.replace('{days}', String(displayDaysLeft));
 
   const progressPct = metrics
     ? metrics.progressPercentage
@@ -76,15 +80,20 @@ export const PregnancyOverviewCard: React.FC = () => {
           <p className="text-2xl font-extrabold text-rosebrand-700">
             {displayWeek}
             <span className="ml-1 text-xs font-semibold text-gray-500">
-              {metrics ? `w ${displayRemainingWeekDays}d / 40w` : '/ 40'}
+              {metrics
+                ? copy.weeksDays.replace(
+                    '{days}',
+                    String(displayRemainingWeekDays)
+                  )
+                : '/ 40'}
             </span>
           </p>
         </div>
         <div>
           <p className="text-xs font-medium text-gray-500">
             {metrics?.dueDateSource === 'clinician'
-              ? 'Due Date (Clinician)'
-              : 'Est. Due Date (LMP)'}
+              ? copy.dueDateClinician
+              : copy.dueDateLmp}
           </p>
           <p className="mt-1 text-sm font-bold text-gray-900">
             {formatFriendlyDate(displayDueDate)}
@@ -95,7 +104,7 @@ export const PregnancyOverviewCard: React.FC = () => {
       <div className="mt-4">
         <div className="mb-1.5 flex items-center justify-between text-xs">
           <span className="font-medium text-gray-600">
-            Estimated Timeline Progress
+            {copy.timelineProgress}
           </span>
           <span className="font-bold text-rosebrand-700">{progressPct}%</span>
         </div>
@@ -110,14 +119,15 @@ export const PregnancyOverviewCard: React.FC = () => {
       <div className="mt-4 flex items-center justify-between gap-3 border-t border-rosebrand-100/80 pt-3.5">
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600">
           <Droplets className="h-4 w-4 text-rosebrand-600" aria-hidden="true" />
-          {pregnancy.dailyWaterGlasses}/{pregnancy.targetWaterGlasses} glasses
+          {pregnancy.dailyWaterGlasses}/{pregnancy.targetWaterGlasses}{' '}
+          {copy.glasses}
         </span>
         <Link
           to="/pregnancy"
           className="inline-flex items-center gap-1.5 rounded-full bg-rosebrand-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-rosebrand-700"
         >
           <span>
-            {pregnancyProfile ? t.dashboard.openModule : 'Set Up Profile'}
+            {pregnancyProfile ? t.dashboard.openModule : copy.setUpProfile}
           </span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>

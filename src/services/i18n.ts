@@ -71,6 +71,7 @@ export interface TranslationDictionary {
     categoryPersonalLog: string;
     categoryWellnessSummary: string;
     categoryMeasurement: string;
+    localEntryTag: string;
     summaryLabel: string;
     summaryWarning: string;
     summaryPlaceholder: string;
@@ -159,6 +160,195 @@ export interface TranslationDictionary {
     updateCycleLog: string;
     cycleDayValue: string;
   };
+  pregnancyTracker: {
+    loading: string;
+    profileCreated: string;
+    profileUpdated: string;
+    greeting: string;
+    week: string;
+    weekShort: string;
+    dayShort: string;
+    trimester: string;
+    trimesterOf: string;
+    datingMethod: string;
+    datingMethodClinician: string;
+    datingMethodLmp: string;
+    gestationalAge: string;
+    clinicianEdd: string;
+    lmp: string;
+    weeks: string;
+    days: string;
+    updatedFor: string;
+    currentTrimester: string;
+    trimesterRanges: {
+      first: string;
+      second: string;
+      third: string;
+    };
+    estimatedDueDate: string;
+    clinicianProvided: string;
+    lmpEstimate: string;
+    lmp280Reference: string;
+    daysPastDue: string;
+    daysRemaining: string;
+    daysPastDueDate: string;
+    daysLeft: string;
+    source: string;
+    estimatedDays: string;
+    timelinePercentage: string;
+    editProfile: string;
+    continueCheckIn: string;
+    symptomHistory: string;
+    savedProfile: string;
+    dueDateSource: string;
+    clinicianProvidedDate: string;
+    lmp280Estimate: string;
+    edit: string;
+    fullName: string;
+    dateOfBirth: string;
+    lastMenstrualPeriod: string;
+    bloodGroup: string;
+    notSpecified: string;
+    emergencyContact: string;
+    lmpVsClinician: string;
+    clinician: string;
+    noClinicianDate: string;
+    notes: string;
+    informationalDisclaimer: string;
+    hydrationTitle: string;
+    savedLocallyIndexedDb: string;
+    glasses: string;
+    hydrationInstruction: string;
+    moodTitle: string;
+    privateReflection: string;
+    moodLabel: string;
+    moodPlaceholder: string;
+    savedLocally: string;
+    saveNote: string;
+    feelingCalmToday: string;
+  };
+  pregnancyProfile: {
+    createWelcome: string;
+    editWelcome: string;
+    createTitle: string;
+    editTitle: string;
+    intro: string;
+    createDetailsTitle: string;
+    editDetailsTitle: string;
+    detailsSubtitle: string;
+    fillDemo: string;
+    validationSummary: string;
+    fullName: string;
+    fullNamePlaceholder: string;
+    dateOfBirth: string;
+    lmp: string;
+    lmpHelp: string;
+    bloodGroup: string;
+    optional: string;
+    bloodGroupUnknown: string;
+    clinicianDueDate: string;
+    clinicianHelp: string;
+    emergencyName: string;
+    emergencyNamePlaceholder: string;
+    emergencyPhone: string;
+    emergencyPhonePlaceholder: string;
+    additionalNotes: string;
+    additionalNotesPlaceholder: string;
+    demoNote: string;
+    previewTitle: string;
+    previewDatingMethod: string;
+    estimatedGestationalAge: string;
+    weeksDays: string;
+    estimatedTrimester: string;
+    trimesterValue: string;
+    dueDateClinician: string;
+    dueDateLmp: string;
+    disclaimer: string;
+    cancel: string;
+    saveCta: string;
+    updateCta: string;
+    validation: {
+      fullNameRequired: string;
+      fullNameMin: string;
+      dobRequired: string;
+      dobInvalid: string;
+      dobFuture: string;
+      lmpRequired: string;
+      lmpInvalid: string;
+      lmpFuture: string;
+      lmpAfterDob: string;
+      bloodGroupInvalid: string;
+      phoneInvalid: string;
+      dueDateInvalid: string;
+      dueDateAfterLmp: string;
+    };
+  };
+  weeklyInfo: {
+    subtitle: string;
+    statusCurrent: string;
+    statusCompleted: string;
+    statusUpcoming: string;
+    placeholderBadge: string;
+    educationalOverview: string;
+    bodyChanges: string;
+    pregnancyInfo: string;
+    questionsTitle: string;
+    disclaimer: string;
+  };
+  assistant: {
+    title: string;
+    shortTitle: string;
+    subtitle: string;
+    subtitleShort: string;
+    onDeviceBadge: string;
+    infoNotice: string;
+    guideName: string;
+    welcome: string;
+    fallback: string;
+    topics: {
+      offlineHow: { label: string; response: string };
+      hydration: { label: string; response: string };
+      cyclePhases: { label: string; response: string };
+      clinicPrep: { label: string; response: string };
+    };
+  };
+  trimesterOverview: {
+    title: string;
+    subtitle: string;
+    currentBadge: string;
+    milestoneNote: string;
+    cards: {
+      first: { title: string; weeks: string; summary: string };
+      second: { title: string; weeks: string; summary: string };
+      third: { title: string; weeks: string; summary: string };
+    };
+  };
+  pregnancyTimeline: {
+    title: string;
+    subtitle: string;
+    currentWeekCta: string;
+    completed: string;
+    current: string;
+    upcoming: string;
+    filterAll: string;
+    filterT1: string;
+    filterT2: string;
+    filterT3: string;
+    weekShort: string;
+    now: string;
+    soon: string;
+    weekAria: string;
+  };
+  pregnancyOverview: {
+    daysLeft: string;
+    daysLeftPastDue: string;
+    weeksDays: string;
+    dueDateClinician: string;
+    dueDateLmp: string;
+    timelineProgress: string;
+    glasses: string;
+    setUpProfile: string;
+  };
   disclaimer: {
     title: string;
     body: string;
@@ -193,6 +383,7 @@ export interface TranslationDictionary {
     pageSubtitle: string;
     historyTitle: string;
     historySubtitle: string;
+    loadingHistory: string;
     latestCardTitle: string;
     latestCardSubtitle: string;
     noProfileTitle: string;
@@ -710,6 +901,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       categoryPersonalLog: 'Personal log',
       categoryWellnessSummary: 'Wellness summary',
       categoryMeasurement: 'Measurement',
+      localEntryTag: 'Local Entry',
       summaryLabel: 'Summary note',
       summaryWarning: 'Do not enter real patient identifiers.',
       summaryPlaceholder: 'Write a brief personal or sample wellness log…',
@@ -811,6 +1003,248 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       updateCycleLog: 'Update cycle log',
       cycleDayValue: 'Day',
     },
+    pregnancyTracker: {
+      loading: 'Loading your local pregnancy profile...',
+      profileCreated:
+        'Pregnancy profile created and saved locally in IndexedDB.',
+      profileUpdated:
+        'Pregnancy profile updated locally in IndexedDB.',
+      greeting: 'Namaste',
+      week: 'Week',
+      weekShort: 'w',
+      dayShort: 'd',
+      trimester: 'Trimester',
+      trimesterOf: 'of 3',
+      datingMethod: 'Dating method',
+      datingMethodClinician: 'Clinician-provided due date',
+      datingMethodLmp: 'LMP estimate (+280 days)',
+      gestationalAge: 'Gestational Age',
+      clinicianEdd: 'Clinician EDD',
+      lmp: 'LMP',
+      weeks: 'weeks',
+      days: 'days',
+      updatedFor: 'Updated for',
+      currentTrimester: 'Current Trimester',
+      trimesterRanges: {
+        first: 'Weeks 1–13',
+        second: 'Weeks 14–27',
+        third: 'Weeks 28–40',
+      },
+      estimatedDueDate: 'Estimated Due Date',
+      clinicianProvided: 'Clinician-Provided',
+      lmpEstimate: 'LMP Estimate',
+      lmp280Reference: 'LMP (+280d) reference',
+      daysPastDue: 'Days Past Estimated Due Date',
+      daysRemaining: 'Estimated Days Remaining',
+      daysPastDueDate: 'days past due date',
+      daysLeft: 'days left',
+      source: 'Source',
+      estimatedDays: 'estimated days',
+      timelinePercentage:
+        'Estimated Timeline Percentage (Elapsed Days / 280)',
+      editProfile: 'Edit Pregnancy Profile',
+      continueCheckIn: 'Continue to Weekly Check-In',
+      symptomHistory: 'Symptom History & Trends',
+      savedProfile: 'Saved Pregnancy Profile',
+      dueDateSource: 'Source of active due date',
+      clinicianProvidedDate: 'Clinician-provided date',
+      lmp280Estimate: 'LMP + 280 days estimate',
+      edit: 'Edit',
+      fullName: 'Full Name',
+      dateOfBirth: 'Date of Birth',
+      lastMenstrualPeriod: 'Last Menstrual Period (LMP)',
+      bloodGroup: 'Blood Group',
+      notSpecified: 'Not specified',
+      emergencyContact: 'Emergency Contact',
+      lmpVsClinician: 'LMP Estimate vs Clinician Date',
+      clinician: 'Clinician',
+      noClinicianDate: 'No clinician date entered',
+      notes: 'Notes',
+      informationalDisclaimer:
+        'All week, trimester, and due date calculations shown here are informational estimates (not clinical confirmation or medical diagnosis).',
+      hydrationTitle: 'Daily Hydration Log',
+      savedLocallyIndexedDb: 'Saved locally in IndexedDB',
+      glasses: 'glasses',
+      hydrationInstruction:
+        'Tap + or − to update today’s hydration count offline.',
+      moodTitle: 'Personal Mood & Comfort Note',
+      privateReflection: 'Private reflection stored on this device',
+      moodLabel: 'Personal mood note',
+      moodPlaceholder: 'How are you feeling today?',
+      savedLocally: 'Saved locally on device.',
+      saveNote: 'Save Note',
+      feelingCalmToday: 'Feeling calm today',
+    },
+    pregnancyProfile: {
+      createWelcome: 'Welcome to Pregnancy Mode',
+      editWelcome: 'Edit Pregnancy Profile',
+      createTitle: 'Create Your Pregnancy Profile',
+      editTitle: 'Update Your Pregnancy Profile',
+      intro:
+        'Enter your details below to calculate an LMP-based gestational week, trimester, and estimated due date locally on your device. Please use fictional demo information only.',
+      createDetailsTitle: 'Pregnancy Profile Details',
+      editDetailsTitle: 'Update Saved Profile Details',
+      detailsSubtitle:
+        'Fields marked with * are required. Everything stays offline in IndexedDB.',
+      fillDemo: 'Fill Demo Data',
+      validationSummary: 'Please fix the highlighted fields below:',
+      fullName: 'Full Name',
+      fullNamePlaceholder: 'e.g., Asha Devi (Demo)',
+      dateOfBirth: 'Date of Birth',
+      lmp: 'Last Menstrual Period (LMP)',
+      lmpHelp:
+        'First day of your last menstrual period (used to estimate +280 days).',
+      bloodGroup: 'Blood Group',
+      optional: '(Optional)',
+      bloodGroupUnknown: 'Prefer not to specify / Unknown',
+      clinicianDueDate: 'Clinician-Provided Due Date',
+      clinicianHelp:
+        'Stored separately from your LMP estimate if provided by your clinic.',
+      emergencyName: 'Emergency Contact Name',
+      emergencyNamePlaceholder: 'e.g., Family member or friend',
+      emergencyPhone: 'Emergency Contact Phone',
+      emergencyPhonePlaceholder: 'e.g., +91 9876543210',
+      additionalNotes: 'Additional Pregnancy Notes',
+      additionalNotesPlaceholder:
+        'Personal questions for your next visit or comfort notes...',
+      demoNote: 'Fictional demo profile for offline exploration.',
+      previewTitle:
+        'Informational Estimate Preview (Not Medical Confirmation)',
+      previewDatingMethod: 'Dating method',
+      estimatedGestationalAge: 'Estimated Gestational Age',
+      weeksDays: '{weeks} weeks, {days} days',
+      estimatedTrimester: 'Estimated Trimester',
+      trimesterValue: 'Trimester {trimester}',
+      dueDateClinician: 'Due Date (Clinician Entry)',
+      dueDateLmp: 'Est. Due Date (LMP + 280d)',
+      disclaimer:
+        'Calculations from LMP (+280 days) are informational estimates only and do not replace clinical dating or professional medical guidance.',
+      cancel: 'Cancel',
+      saveCta: 'Save Pregnancy Profile',
+      updateCta: 'Update Pregnancy Profile',
+      validation: {
+        fullNameRequired: 'Full name is required.',
+        fullNameMin:
+          'Please enter at least 2 characters for the name.',
+        dobRequired: 'Date of birth is required.',
+        dobInvalid: 'Please enter a valid date of birth.',
+        dobFuture: 'Date of birth cannot be in the future.',
+        lmpRequired: 'Last menstrual period (LMP) date is required.',
+        lmpInvalid: 'Please enter a valid LMP date.',
+        lmpFuture: 'LMP date cannot be in the future.',
+        lmpAfterDob:
+          'LMP date must be after the date of birth.',
+        bloodGroupInvalid: 'Please select a valid blood group.',
+        phoneInvalid:
+          'Please enter a valid phone number (10 to 15 digits, e.g., +91 9876543210).',
+        dueDateInvalid: 'Please enter a valid due date.',
+        dueDateAfterLmp:
+          'Clinician-provided due date must be after the LMP date.',
+      },
+    },
+    weeklyInfo: {
+      subtitle: 'Trimester {trimester} • {status}',
+      statusCurrent: 'Current Week',
+      statusCompleted: 'Completed Week',
+      statusUpcoming: 'Upcoming Week',
+      placeholderBadge: 'Placeholder Content',
+      educationalOverview: 'Educational Overview',
+      bodyChanges: 'General Body Changes',
+      pregnancyInfo: 'General Pregnancy Information',
+      questionsTitle:
+        'Questions to Discuss With a Healthcare Professional',
+      disclaimer:
+        'Fictional placeholder educational notes for general reference only. Not a medical diagnosis, prescription, or clinical confirmation.',
+    },
+    assistant: {
+      title: 'Offline Wellness Assistant',
+      shortTitle: 'Offline Assistant',
+      subtitle: 'Local Phase 1 informational helper • No external AI API',
+      subtitleShort: 'General wellness info',
+      onDeviceBadge: '100% On-Device',
+      infoNotice:
+        'General informational responses only. Does not generate medical diagnoses, suggest medicines, or replace qualified clinical care.',
+      guideName: 'Saheli Local Guide',
+      welcome:
+        'Namaste! I am your offline wellness companion preview. Ask a general question about using SAHELI OFFLINE, tracking hydration, or organizing cycle and check-in notes. (No external AI API is connected; I do not provide medical diagnoses or medicine advice.)',
+      fallback:
+        'I am running locally in Phase 1 offline mode without external AI APIs. I cannot diagnose symptoms or recommend medicines. You can ask about offline storage, hydration tracking, cycle calendar phases, or preparing questions for a qualified healthcare professional.',
+      topics: {
+        offlineHow: {
+          label: 'How does Saheli work offline?',
+          response:
+            'SAHELI OFFLINE caches its app pages using a Service Worker and saves your demo profile, hydration logs, cycle entries, and wellness notes locally in IndexedDB. Once loaded, core pages remain accessible without internet connectivity.',
+        },
+        hydration: {
+          label: 'General daily hydration habits',
+          response:
+            'Keeping a regular water bottle nearby and logging glasses throughout the day helps track daily hydration habits. For personal fluid intake targets—especially during pregnancy—please check with your local healthcare provider.',
+        },
+        cyclePhases: {
+          label: 'Understanding menstrual cycle phases',
+          response:
+            'A typical menstrual calendar is often described across four phases: Menstrual (days of bleeding), Follicular (between period and mid-cycle), Ovulatory (mid-cycle window), and Luteal (pre-menstrual days). Tracking dates locally helps you notice your own patterns.',
+        },
+        clinicPrep: {
+          label: 'Preparing questions for a clinic visit',
+          response:
+            'Before a routine check-in, it can help to write down your last cycle date or current pregnancy week, any comfort notes you recorded, and 2–3 questions you want to discuss with a qualified healthcare professional.',
+        },
+      },
+    },
+    trimesterOverview: {
+      title: 'Trimester Overview',
+      subtitle: 'Current trimester highlighted using: {method}',
+      currentBadge: 'Current',
+      milestoneNote: 'Current Milestone Note',
+      cards: {
+        first: {
+          title: 'First Trimester',
+          weeks: 'Weeks 1–13',
+          summary:
+            'Before 14 completed weeks. Focuses on establishing LMP-based estimates, routine antenatal registration, and daily rest.',
+        },
+        second: {
+          title: 'Second Trimester',
+          weeks: 'Weeks 14–27',
+          summary:
+            'From 14 weeks up to before 28 weeks. Focuses on steady hydration habits, posture comfort, and scheduled clinic visits.',
+        },
+        third: {
+          title: 'Third Trimester',
+          weeks: 'Weeks 28–40',
+          summary:
+            '28 completed weeks onwards. Focuses on regular check-in planning, emergency contact readiness, and comfort breaks.',
+        },
+      },
+    },
+    pregnancyTimeline: {
+      title: 'Pregnancy Timeline (Weeks 1–40)',
+      subtitle:
+        'Currently at Week {week} • Tap any week to view placeholder notes',
+      currentWeekCta: 'Current Week ({week})',
+      completed: 'Completed',
+      current: 'Current Week',
+      upcoming: 'Upcoming',
+      filterAll: 'All (1–40)',
+      filterT1: 'T1 (1–13)',
+      filterT2: 'T2 (14–27)',
+      filterT3: 'T3 (28–40)',
+      weekShort: 'W{week}',
+      now: 'Now',
+      soon: 'Soon',
+      weekAria: 'Week {week}, {status}',
+    },
+    pregnancyOverview: {
+      daysLeft: '{days} days left',
+      daysLeftPastDue: '0 days left ({days}d past due)',
+      weeksDays: 'w {days}d / 40w',
+      dueDateClinician: 'Due Date (Clinician)',
+      dueDateLmp: 'Est. Due Date (LMP)',
+      timelineProgress: 'Estimated Timeline Progress',
+      glasses: 'glasses',
+      setUpProfile: 'Set Up Profile',
+    },
     disclaimer: {
       title: 'Informational Demo Notice',
       body: 'This Phase 1 preview uses clearly labelled fictional demo data. It does not provide medical diagnoses, prescriptions, or doctor-approved medical advice. Always consult a qualified healthcare professional for medical guidance.',
@@ -848,6 +1282,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         'Log your personal mood, energy, sleep, and daily notes locally on your device.',
       historyTitle: 'Weekly Check-In History',
       historySubtitle: 'Chronological offline log (newest entry first).',
+      loadingHistory: 'Loading weekly check-ins...',
       latestCardTitle: 'Latest Weekly Check-In',
       latestCardSubtitle: 'Saved locally in IndexedDB',
       noProfileTitle: 'Pregnancy Profile Needed First',
@@ -1489,6 +1924,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       categoryPersonalLog: 'व्यक्तिगत लॉग',
       categoryWellnessSummary: 'स्वास्थ्य सारांश',
       categoryMeasurement: 'माप',
+      localEntryTag: 'स्थानीय प्रविष्टि',
       summaryLabel: 'सारांश नोट',
       summaryWarning: 'वास्तविक मरीज़ की पहचान संबंधी जानकारी न लिखें।',
       summaryPlaceholder: 'एक छोटा व्यक्तिगत या नमूना स्वास्थ्य लॉग लिखें…',
@@ -1590,6 +2026,250 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       updateCycleLog: 'चक्र लॉग अपडेट करें',
       cycleDayValue: 'दिन',
     },
+    pregnancyTracker: {
+      loading: 'आपकी स्थानीय गर्भावस्था प्रोफ़ाइल लोड हो रही है...',
+      profileCreated:
+        'गर्भावस्था प्रोफ़ाइल बनाई गई और IndexedDB में स्थानीय रूप से सहेजी गई।',
+      profileUpdated:
+        'गर्भावस्था प्रोफ़ाइल IndexedDB में स्थानीय रूप से अपडेट की गई।',
+      greeting: 'नमस्ते',
+      week: 'सप्ताह',
+      weekShort: 'सप्ताह',
+      dayShort: 'दिन',
+      trimester: 'तिमाही',
+      trimesterOf: 'में से 3',
+      datingMethod: 'गणना विधि',
+      datingMethodClinician: 'चिकित्सक द्वारा दी गई नियत तिथि',
+      datingMethodLmp: 'LMP अनुमान (+280 दिन)',
+      gestationalAge: 'गर्भकालीन आयु',
+      clinicianEdd: 'चिकित्सक EDD',
+      lmp: 'LMP',
+      weeks: 'सप्ताह',
+      days: 'दिन',
+      updatedFor: 'अद्यतन तिथि',
+      currentTrimester: 'वर्तमान तिमाही',
+      trimesterRanges: {
+        first: 'सप्ताह 1–13',
+        second: 'सप्ताह 14–27',
+        third: 'सप्ताह 28–40',
+      },
+      estimatedDueDate: 'अनुमानित नियत तिथि',
+      clinicianProvided: 'चिकित्सक द्वारा दी गई',
+      lmpEstimate: 'LMP अनुमान',
+      lmp280Reference: 'LMP (+280 दिन) संदर्भ',
+      daysPastDue: 'अनुमानित नियत तिथि के बाद के दिन',
+      daysRemaining: 'अनुमानित शेष दिन',
+      daysPastDueDate: 'दिन नियत तिथि के बाद',
+      daysLeft: 'दिन शेष',
+      source: 'स्रोत',
+      estimatedDays: 'अनुमानित दिन',
+      timelinePercentage:
+        'अनुमानित समयरेखा प्रतिशत (बीते दिन / 280)',
+      editProfile: 'गर्भावस्था प्रोफ़ाइल संपादित करें',
+      continueCheckIn: 'साप्ताहिक जांच पर जाएं',
+      symptomHistory: 'लक्षण इतिहास और रुझान',
+      savedProfile: 'सहेजी गई गर्भावस्था प्रोफ़ाइल',
+      dueDateSource: 'सक्रिय नियत तिथि का स्रोत',
+      clinicianProvidedDate: 'चिकित्सक द्वारा दी गई तिथि',
+      lmp280Estimate: 'LMP + 280 दिन का अनुमान',
+      edit: 'संपादित करें',
+      fullName: 'पूरा नाम',
+      dateOfBirth: 'जन्म तिथि',
+      lastMenstrualPeriod: 'अंतिम मासिक धर्म (LMP)',
+      bloodGroup: 'रक्त समूह',
+      notSpecified: 'निर्दिष्ट नहीं',
+      emergencyContact: 'आपातकालीन संपर्क',
+      lmpVsClinician: 'LMP अनुमान बनाम चिकित्सक तिथि',
+      clinician: 'चिकित्सक',
+      noClinicianDate: 'कोई चिकित्सक तिथि दर्ज नहीं है',
+      notes: 'टिप्पणियाँ',
+      informationalDisclaimer:
+        'यहाँ दिखाए गए सभी सप्ताह, तिमाही और नियत तिथि की गणनाएं केवल सूचनात्मक अनुमान हैं (चिकित्सकीय पुष्टि या चिकित्सा निदान नहीं)।',
+      hydrationTitle: 'दैनिक जल सेवन लॉग',
+      savedLocallyIndexedDb:
+        'IndexedDB में स्थानीय रूप से सहेजा गया',
+      glasses: 'गिलास',
+      hydrationInstruction:
+        'आज का जल सेवन ऑफ़लाइन अपडेट करने के लिए + या − दबाएं।',
+      moodTitle: 'व्यक्तिगत मनोदशा और आराम नोट',
+      privateReflection: 'इस डिवाइस पर सहेजी गई निजी टिप्पणी',
+      moodLabel: 'व्यक्तिगत मनोदशा नोट',
+      moodPlaceholder: 'आज आप कैसा महसूस कर रही हैं?',
+      savedLocally: 'डिवाइस पर स्थानीय रूप से सहेजा गया।',
+      saveNote: 'नोट सहेजें',
+      feelingCalmToday: 'आज शांत महसूस हो रहा है',
+    },
+    pregnancyProfile: {
+      createWelcome: 'गर्भावस्था मोड में आपका स्वागत है',
+      editWelcome: 'गर्भावस्था प्रोफ़ाइल संपादित करें',
+      createTitle: 'अपनी गर्भावस्था प्रोफ़ाइल बनाएं',
+      editTitle: 'अपनी गर्भावस्था प्रोफ़ाइल अपडेट करें',
+      intro:
+        'अपने डिवाइस पर LMP के आधार पर गर्भकालीन सप्ताह, तिमाही और अनुमानित नियत तिथि की गणना के लिए नीचे अपनी जानकारी दर्ज करें। कृपया केवल काल्पनिक डेमो जानकारी का उपयोग करें।',
+      createDetailsTitle: 'गर्भावस्था प्रोफ़ाइल विवरण',
+      editDetailsTitle: 'सहेजी गई प्रोफ़ाइल विवरण अपडेट करें',
+      detailsSubtitle:
+        '* चिह्नित फ़ील्ड आवश्यक हैं। सब कुछ IndexedDB में ऑफ़लाइन रहता है।',
+      fillDemo: 'डेमो डेटा भरें',
+      validationSummary: 'कृपया नीचे चिह्नित फ़ील्ड ठीक करें:',
+      fullName: 'पूरा नाम',
+      fullNamePlaceholder: 'जैसे, आशा देवी (डेमो)',
+      dateOfBirth: 'जन्म तिथि',
+      lmp: 'अंतिम मासिक धर्म (LMP)',
+      lmpHelp:
+        'आपके अंतिम मासिक धर्म का पहला दिन (अनुमानित +280 दिन के लिए उपयोग होता है)।',
+      bloodGroup: 'रक्त समूह',
+      optional: '(वैकल्पिक)',
+      bloodGroupUnknown: 'बताना नहीं चाहती / अज्ञात',
+      clinicianDueDate: 'चिकित्सक द्वारा दी गई नियत तिथि',
+      clinicianHelp:
+        'यदि आपके क्लिनिक ने दी है तो यह आपके LMP अनुमान से अलग सहेजी जाती है।',
+      emergencyName: 'आपातकालीन संपर्क का नाम',
+      emergencyNamePlaceholder: 'जैसे, परिवार का सदस्य या मित्र',
+      emergencyPhone: 'आपातकालीन संपर्क फ़ोन',
+      emergencyPhonePlaceholder: 'जैसे, +91 9876543210',
+      additionalNotes: 'अतिरिक्त गर्भावस्था टिप्पणियाँ',
+      additionalNotesPlaceholder:
+        'अगली मुलाक़ात के लिए व्यक्तिगत प्रश्न या आराम संबंधी टिप्पणियाँ...',
+      demoNote: 'ऑफ़लाइन अन्वेषण के लिए काल्पनिक डेमो प्रोफ़ाइल।',
+      previewTitle:
+        'सूचनात्मक अनुमान पूर्वावलोकन (चिकित्सकीय पुष्टि नहीं)',
+      previewDatingMethod: 'गणना विधि',
+      estimatedGestationalAge: 'अनुमानित गर्भकालीन आयु',
+      weeksDays: '{weeks} सप्ताह, {days} दिन',
+      estimatedTrimester: 'अनुमानित तिमाही',
+      trimesterValue: 'तिमाही {trimester}',
+      dueDateClinician: 'नियत तिथि (चिकित्सक प्रविष्टि)',
+      dueDateLmp: 'अनुमानित नियत तिथि (LMP + 280 दिन)',
+      disclaimer:
+        'LMP (+280 दिन) से की गई गणनाएं केवल सूचनात्मक अनुमान हैं और चिकित्सकीय दिनांक निर्धारण या पेशेवर चिकित्सा मार्गदर्शन का विकल्प नहीं हैं।',
+      cancel: 'रद्द करें',
+      saveCta: 'गर्भावस्था प्रोफ़ाइल सहेजें',
+      updateCta: 'गर्भावस्था प्रोफ़ाइल अपडेट करें',
+      validation: {
+        fullNameRequired: 'पूरा नाम आवश्यक है।',
+        fullNameMin:
+          'कृपया नाम में कम से कम 2 अक्षर दर्ज करें।',
+        dobRequired: 'जन्म तिथि आवश्यक है।',
+        dobInvalid: 'कृपया मान्य जन्म तिथि दर्ज करें।',
+        dobFuture: 'जन्म तिथि भविष्य में नहीं हो सकती।',
+        lmpRequired:
+          'अंतिम मासिक धर्म (LMP) तिथि आवश्यक है।',
+        lmpInvalid: 'कृपया मान्य LMP तिथि दर्ज करें।',
+        lmpFuture: 'LMP तिथि भविष्य में नहीं हो सकती।',
+        lmpAfterDob: 'LMP तिथि जन्म तिथि के बाद होनी चाहिए।',
+        bloodGroupInvalid: 'कृपया मान्य रक्त समूह चुनें।',
+        phoneInvalid:
+          'कृपया मान्य फ़ोन नंबर दर्ज करें (10 से 15 अंक, जैसे +91 9876543210)।',
+        dueDateInvalid: 'कृपया मान्य नियत तिथि दर्ज करें।',
+        dueDateAfterLmp:
+          'चिकित्सक द्वारा दी गई नियत तिथि LMP तिथि के बाद होनी चाहिए।',
+      },
+    },
+    weeklyInfo: {
+      subtitle: 'तिमाही {trimester} • {status}',
+      statusCurrent: 'वर्तमान सप्ताह',
+      statusCompleted: 'पूरा हो चुका सप्ताह',
+      statusUpcoming: 'आगामी सप्ताह',
+      placeholderBadge: 'प्लेसहोल्डर सामग्री',
+      educationalOverview: 'शैक्षिक अवलोकन',
+      bodyChanges: 'सामान्य शारीरिक बदलाव',
+      pregnancyInfo: 'सामान्य गर्भावस्था जानकारी',
+      questionsTitle: 'स्वास्थ्य विशेषज्ञ से चर्चा के लिए प्रश्न',
+      disclaimer:
+        'केवल सामान्य संदर्भ के लिए काल्पनिक प्लेसहोल्डर शैक्षिक टिप्पणियाँ। यह चिकित्सा निदान, नुस्खा या चिकित्सकीय पुष्टि नहीं है।',
+    },
+    assistant: {
+      title: 'ऑफ़लाइन स्वास्थ्य सहायक',
+      shortTitle: 'ऑफ़लाइन सहायक',
+      subtitle:
+        'स्थानीय चरण 1 सूचनात्मक सहायक • कोई बाहरी AI API नहीं',
+      subtitleShort: 'सामान्य स्वास्थ्य जानकारी',
+      onDeviceBadge: '100% डिवाइस पर',
+      infoNotice:
+        'केवल सामान्य सूचनात्मक उत्तर। यह चिकित्सा निदान नहीं देता, दवाओं का सुझाव नहीं देता और योग्य नैदानिक देखभाल का विकल्प नहीं है।',
+      guideName: 'सहेली स्थानीय मार्गदर्शक',
+      welcome:
+        'नमस्ते! मैं आपकी ऑफ़लाइन स्वास्थ्य साथी पूर्वावलोकन हूँ। SAHELI OFFLINE के उपयोग, जल सेवन ट्रैकिंग या चक्र और जांच नोट्स व्यवस्थित करने के बारे में सामान्य प्रश्न पूछें। (कोई बाहरी AI API जुड़ा नहीं है; मैं चिकित्सा निदान या दवा सलाह नहीं देती।)',
+      fallback:
+        'मैं बाहरी AI API के बिना चरण 1 ऑफ़लाइन मोड में स्थानीय रूप से चल रही हूँ। मैं लक्षणों का निदान या दवाओं की सलाह नहीं दे सकती। आप ऑफ़लाइन स्टोरेज, जल सेवन ट्रैकिंग, चक्र कैलेंडर चरणों या योग्य स्वास्थ्य विशेषज्ञ के लिए प्रश्न तैयार करने के बारे में पूछ सकती हैं।',
+      topics: {
+        offlineHow: {
+          label: 'सहेली ऑफ़लाइन में कैसे काम करती है?',
+          response:
+            'SAHELI OFFLINE Service Worker का उपयोग करके ऐप पेज कैश करती है और आपकी डेमो प्रोफ़ाइल, जल सेवन लॉग, चक्र प्रविष्टियाँ और स्वास्थ्य नोट्स को IndexedDB में स्थानीय रूप से सहेजती है। एक बार लोड होने पर, मुख्य पेज इंटरनेट कनेक्टिविटी के बिना भी उपलब्ध रहते हैं।',
+        },
+        hydration: {
+          label: 'दैनिक जल सेवन की सामान्य आदतें',
+          response:
+            'पास में पानी की बोतल रखना और दिन भर गिलास दर्ज करना दैनिक जल सेवन की आदतों को ट्रैक करने में मदद करता है। व्यक्तिगत तरल सेवन लक्ष्यों के लिए—विशेषकर गर्भावस्था के दौरान—कृपया अपने स्थानीय स्वास्थ्य प्रदाता से परामर्श लें।',
+        },
+        cyclePhases: {
+          label: 'मासिक चक्र के चरणों को समझना',
+          response:
+            'एक सामान्य मासिक कैलेंडर को अक्सर चार चरणों में बताया जाता है: मासिक (रक्तस्राव के दिन), फॉलिकुलर (मासिक धर्म और मध्य-चक्र के बीच), ओव्यूलेटरी (मध्य-चक्र अवधि) और ल्यूटियल (मासिक धर्म से पहले के दिन)। तिथियों को स्थानीय रूप से ट्रैक करना आपको अपने स्वयं के पैटर्न पहचानने में मदद करता है।',
+        },
+        clinicPrep: {
+          label: 'क्लिनिक मुलाक़ात के लिए प्रश्न तैयार करना',
+          response:
+            'नियमित जांच से पहले, अपनी अंतिम चक्र तिथि या वर्तमान गर्भावस्था सप्ताह, अपनी दर्ज की गई आराम संबंधी टिप्पणियाँ और 2–3 प्रश्न लिख लेना उपयोगी हो सकता है जिन पर आप योग्य स्वास्थ्य विशेषज्ञ से चर्चा करना चाहती हैं।',
+        },
+      },
+    },
+    trimesterOverview: {
+      title: 'तिमाही अवलोकन',
+      subtitle:
+        'वर्तमान तिमाही इसके आधार पर हाइलाइट की गई: {method}',
+      currentBadge: 'वर्तमान',
+      milestoneNote: 'वर्तमान माइलस्टोन नोट',
+      cards: {
+        first: {
+          title: 'पहली तिमाही',
+          weeks: 'सप्ताह 1–13',
+          summary:
+            '14 पूरे सप्ताह से पहले। LMP आधारित अनुमान, नियमित प्रसवपूर्व पंजीकरण और दैनिक आराम पर ध्यान।',
+        },
+        second: {
+          title: 'दूसरी तिमाही',
+          weeks: 'सप्ताह 14–27',
+          summary:
+            '14 सप्ताह से 28 सप्ताह से पहले तक। नियमित जल सेवन, मुद्रा आराम और निर्धारित क्लिनिक मुलाक़ातों पर ध्यान।',
+        },
+        third: {
+          title: 'तीसरी तिमाही',
+          weeks: 'सप्ताह 28–40',
+          summary:
+            '28 पूरे सप्ताह से आगे। नियमित जांच योजना, आपातकालीन संपर्क तैयारी और आराम के अंतराल पर ध्यान।',
+        },
+      },
+    },
+    pregnancyTimeline: {
+      title: 'गर्भावस्था समयरेखा (सप्ताह 1–40)',
+      subtitle:
+        'वर्तमान में सप्ताह {week} पर • प्लेसहोल्डर टिप्पणियाँ देखने के लिए किसी भी सप्ताह पर टैप करें',
+      currentWeekCta: 'वर्तमान सप्ताह ({week})',
+      completed: 'पूर्ण',
+      current: 'वर्तमान सप्ताह',
+      upcoming: 'आगामी',
+      filterAll: 'सभी (1–40)',
+      filterT1: 'T1 (1–13)',
+      filterT2: 'T2 (14–27)',
+      filterT3: 'T3 (28–40)',
+      weekShort: 'स{week}',
+      now: 'अभी',
+      soon: 'जल्द',
+      weekAria: 'सप्ताह {week}, {status}',
+    },
+    pregnancyOverview: {
+      daysLeft: '{days} दिन शेष',
+      daysLeftPastDue: '0 दिन शेष ({days} दिन देरी)',
+      weeksDays: '{days} दिन / 40 सप्ताह',
+      dueDateClinician: 'नियत तिथि (चिकित्सक)',
+      dueDateLmp: 'अनुमानित नियत तिथि (LMP)',
+      timelineProgress: 'अनुमानित समयरेखा प्रगति',
+      glasses: 'गिलास',
+      setUpProfile: 'प्रोफ़ाइल सेट करें',
+    },
     disclaimer: {
       title: 'सूचनात्मक डेमो सूचना',
       body: 'यह चरण 1 पूर्वावलोकन स्पष्ट रूप से चिह्नित काल्पनिक डेमो डेटा का उपयोग करता है। यह चिकित्सा निदान, दवा की सलाह या डॉक्टर द्वारा अनुमोदित सलाह प्रदान नहीं करता है। चिकित्सा मार्गदर्शन के लिए हमेशा योग्य स्वास्थ्य विशेषज्ञ से परामर्श लें।',
@@ -1627,6 +2307,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         'अपना मूड, ऊर्जा, नींद और व्यक्तिगत नोट्स अपने डिवाइस पर ऑफ़लाइन सहेजें।',
       historyTitle: 'साप्ताहिक चेक-इन इतिहास',
       historySubtitle: 'तिथि के अनुसार लॉग (नवीनतम सबसे पहले)।',
+      loadingHistory: 'साप्ताहिक चेक-इन लोड हो रहे हैं...',
       latestCardTitle: 'नवीनतम साप्ताहिक चेक-इन',
       latestCardSubtitle: 'IndexedDB में स्थानीय रूप से सहेजा गया',
       noProfileTitle: 'पहले गर्भावस्था प्रोफ़ाइल आवश्यक है',
@@ -2259,6 +2940,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       categoryPersonalLog: 'ವೈಯಕ್ತಿಕ ದಾಖಲೆ',
       categoryWellnessSummary: 'ಆರೋಗ್ಯ ಸಾರಾಂಶ',
       categoryMeasurement: 'ಅಳತೆ',
+      localEntryTag: 'ಸ್ಥಳೀಯ ನಮೂದು',
       summaryLabel: 'ಸಾರಾಂಶ ಟಿಪ್ಪಣಿ',
       summaryWarning: 'ನಿಜವಾದ ರೋಗಿಯ ಗುರುತಿನ ಮಾಹಿತಿಯನ್ನು ನಮೂದಿಸಬೇಡಿ.',
       summaryPlaceholder: 'ಸಂಕ್ಷಿಪ್ತ ವೈಯಕ್ತಿಕ ಅಥವಾ ಮಾದರಿ ಆರೋಗ್ಯ ದಾಖಲೆಯನ್ನು ಬರೆಯಿರಿ…',
@@ -2360,6 +3042,257 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
       updateCycleLog: 'ಚಕ್ರದ ದಾಖಲೆಯನ್ನು ನವೀಕರಿಸಿ',
       cycleDayValue: 'ದಿನ',
     },
+    pregnancyTracker: {
+      loading: 'ನಿಮ್ಮ ಸ್ಥಳೀಯ ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...',
+      profileCreated:
+        'ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ ರಚಿಸಲಾಗಿದೆ ಮತ್ತು IndexedDB ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ.',
+      profileUpdated:
+        'ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ IndexedDB ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ.',
+      greeting: 'ನಮಸ್ಕಾರ',
+      week: 'ವಾರ',
+      weekShort: 'ವಾರ',
+      dayShort: 'ದಿನ',
+      trimester: 'ತ್ರೈಮಾಸಿಕ',
+      trimesterOf: '3 ರಲ್ಲಿ',
+      datingMethod: 'ದಿನಾಂಕ ಲೆಕ್ಕಾಚಾರ ವಿಧಾನ',
+      datingMethodClinician: 'ವೈದ್ಯರು ನೀಡಿದ ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ',
+      datingMethodLmp: 'LMP ಅಂದಾಜು (+280 ದಿನಗಳು)',
+      gestationalAge: 'ಗರ್ಭಾವಸ್ಥೆಯ ವಯಸ್ಸು',
+      clinicianEdd: 'ವೈದ್ಯರ EDD',
+      lmp: 'LMP',
+      weeks: 'ವಾರಗಳು',
+      days: 'ದಿನಗಳು',
+      updatedFor: 'ನವೀಕರಿಸಲಾಗಿದೆ',
+      currentTrimester: 'ಪ್ರಸ್ತುತ ತ್ರೈಮಾಸಿಕ',
+      trimesterRanges: {
+        first: 'ವಾರ 1–13',
+        second: 'ವಾರ 14–27',
+        third: 'ವಾರ 28–40',
+      },
+      estimatedDueDate: 'ಅಂದಾಜು ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ',
+      clinicianProvided: 'ವೈದ್ಯರು ನೀಡಿದ್ದು',
+      lmpEstimate: 'LMP ಅಂದಾಜು',
+      lmp280Reference: 'LMP (+280 ದಿನ) ಉಲ್ಲೇಖ',
+      daysPastDue: 'ನಿರೀಕ್ಷಿತ ದಿನಾಂಕದ ನಂತರದ ದಿನಗಳು',
+      daysRemaining: 'ಅಂದಾಜು ಉಳಿದ ದಿನಗಳು',
+      daysPastDueDate: 'ದಿನಗಳು ನಿರೀಕ್ಷಿತ ದಿನಾಂಕದ ನಂತರ',
+      daysLeft: 'ದಿನಗಳು ಉಳಿದಿವೆ',
+      source: 'ಮೂಲ',
+      estimatedDays: 'ಅಂದಾಜು ದಿನಗಳು',
+      timelinePercentage:
+        'ಅಂದಾಜು ಸಮಯರೇಖೆ ಶೇಕಡಾವಾರು (ಕಳೆದ ದಿನಗಳು / 280)',
+      editProfile: 'ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಿ',
+      continueCheckIn: 'ಸಾಪ್ತಾಹಿಕ ತಪಾಸಣೆಗೆ ಮುಂದುವರಿಸಿ',
+      symptomHistory: 'ಲಕ್ಷಣ ಇತಿಹಾಸ ಮತ್ತು ಪ್ರವೃತ್ತಿಗಳು',
+      savedProfile: 'ಉಳಿಸಿದ ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್',
+      dueDateSource: 'ಸಕ್ರಿಯ ನಿರೀಕ್ಷಿತ ದಿನಾಂಕದ ಮೂಲ',
+      clinicianProvidedDate: 'ವೈದ್ಯರು ನೀಡಿದ ದಿನಾಂಕ',
+      lmp280Estimate: 'LMP + 280 ದಿನಗಳ ಅಂದಾಜು',
+      edit: 'ಸಂಪಾದಿಸಿ',
+      fullName: 'ಪೂರ್ಣ ಹೆಸರು',
+      dateOfBirth: 'ಹುಟ್ಟಿದ ದಿನಾಂಕ',
+      lastMenstrualPeriod: 'ಕೊನೆಯ ಮಾಸಿಕ (LMP)',
+      bloodGroup: 'ರಕ್ತ ಗುಂಪು',
+      notSpecified: 'ನಮೂದಿಸಿಲ್ಲ',
+      emergencyContact: 'ತುರ್ತು ಸಂಪರ್ಕ',
+      lmpVsClinician: 'LMP ಅಂದಾಜು vs ವೈದ್ಯರ ದಿನಾಂಕ',
+      clinician: 'ವೈದ್ಯರು',
+      noClinicianDate: 'ವೈದ್ಯರ ದಿನಾಂಕ ನಮೂದಿಸಿಲ್ಲ',
+      notes: 'ಟಿಪ್ಪಣಿಗಳು',
+      informationalDisclaimer:
+        'ಇಲ್ಲಿ ತೋರಿಸಿರುವ ಎಲ್ಲಾ ವಾರ, ತ್ರೈಮಾಸಿಕ ಮತ್ತು ನಿರೀಕ್ಷಿತ ದಿನಾಂಕದ ಲೆಕ್ಕಾಚಾರಗಳು ಮಾಹಿತಿಪೂರ್ಣ ಅಂದಾಜುಗಳು ಮಾತ್ರ (ವೈದ್ಯಕೀಯ ದೃಢೀಕರಣ ಅಥವಾ ರೋಗನಿರ್ಣಯವಲ್ಲ).',
+      hydrationTitle: 'ದೈನಂದಿನ ನೀರಿನ ಸೇವನೆ ದಾಖಲೆ',
+      savedLocallyIndexedDb:
+        'IndexedDB ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ',
+      glasses: 'ಗ್ಲಾಸ್‌ಗಳು',
+      hydrationInstruction:
+        'ಇಂದಿನ ನೀರಿನ ಸೇವನೆಯನ್ನು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ನವೀಕರಿಸಲು + ಅಥವಾ − ಒತ್ತಿರಿ.',
+      moodTitle: 'ವೈಯಕ್ತಿಕ ಮನಸ್ಥಿತಿ ಮತ್ತು ಆರಾಮ ಟಿಪ್ಪಣಿ',
+      privateReflection: 'ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಿದ ಖಾಸಗಿ ಟಿಪ್ಪಣಿ',
+      moodLabel: 'ವೈಯಕ್ತಿಕ ಮನಸ್ಥಿತಿ ಟಿಪ್ಪಣಿ',
+      moodPlaceholder: 'ಇಂದು ನೀವು ಹೇಗೆ ಅನಿಸುತ್ತಿದೆ?',
+      savedLocally: 'ಸಾಧನದಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ.',
+      saveNote: 'ಟಿಪ್ಪಣಿ ಉಳಿಸಿ',
+      feelingCalmToday: 'ಇಂದು ಶಾಂತವಾಗಿದೆ',
+    },
+    pregnancyProfile: {
+      createWelcome: 'ಗರ್ಭಧಾರಣಾ ಮೋಡ್‌ಗೆ ಸ್ವಾಗತ',
+      editWelcome: 'ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಿ',
+      createTitle: 'ನಿಮ್ಮ ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ ರಚಿಸಿ',
+      editTitle: 'ನಿಮ್ಮ ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ ನವೀಕರಿಸಿ',
+      intro:
+        'ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ LMP ಆಧಾರಿತ ಗರ್ಭಾವಸ್ಥೆಯ ವಾರ, ತ್ರೈಮಾಸಿಕ ಮತ್ತು ಅಂದಾಜು ನಿರೀಕ್ಷಿತ ದಿನಾಂಕವನ್ನು ಲೆಕ್ಕಹಾಕಲು ಕೆಳಗೆ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ. ದಯವಿಟ್ಟು ಕಾಲ್ಪನಿಕ ಡೆಮೊ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ಬಳಸಿ.',
+      createDetailsTitle: 'ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ ವಿವರಗಳು',
+      editDetailsTitle: 'ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ವಿವರಗಳನ್ನು ನವೀಕರಿಸಿ',
+      detailsSubtitle:
+        '* ಗುರುತಿಸಿದ ಕ್ಷೇತ್ರಗಳು ಕಡ್ಡಾಯ. ಎಲ್ಲವೂ IndexedDB ನಲ್ಲಿ ಆಫ್‌ಲೈನ್ ಆಗಿ ಇರುತ್ತದೆ.',
+      fillDemo: 'ಡೆಮೊ ಡೇಟಾ ತುಂಬಿಸಿ',
+      validationSummary:
+        'ದಯವಿಟ್ಟು ಕೆಳಗೆ ಗುರುತಿಸಿದ ಕ್ಷೇತ್ರಗಳನ್ನು ಸರಿಪಡಿಸಿ:',
+      fullName: 'ಪೂರ್ಣ ಹೆಸರು',
+      fullNamePlaceholder: 'ಉದಾ., ಆಶಾ ದೇವಿ (ಡೆಮೊ)',
+      dateOfBirth: 'ಹುಟ್ಟಿದ ದಿನಾಂಕ',
+      lmp: 'ಕೊನೆಯ ಮಾಸಿಕ (LMP)',
+      lmpHelp:
+        'ನಿಮ್ಮ ಕೊನೆಯ ಮಾಸಿಕದ ಮೊದಲ ದಿನ (ಅಂದಾಜು +280 ದಿನಗಳಿಗೆ ಬಳಸಲಾಗುತ್ತದೆ).',
+      bloodGroup: 'ರಕ್ತ ಗುಂಪು',
+      optional: '(ಐಚ್ಛಿಕ)',
+      bloodGroupUnknown: 'ಹೇಳಲು ಇಷ್ಟವಿಲ್ಲ / ತಿಳಿದಿಲ್ಲ',
+      clinicianDueDate: 'ವೈದ್ಯರು ನೀಡಿದ ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ',
+      clinicianHelp:
+        'ನಿಮ್ಮ ಕ್ಲಿನಿಕ್ ನೀಡಿದ್ದರೆ ಇದನ್ನು ನಿಮ್ಮ LMP ಅಂದಾಜಿನಿಂದ ಪ್ರತ್ಯೇಕವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ.',
+      emergencyName: 'ತುರ್ತು ಸಂಪರ್ಕದ ಹೆಸರು',
+      emergencyNamePlaceholder: 'ಉದಾ., ಕುಟುಂಬ ಸದಸ್ಯರು ಅಥವಾ ಸ್ನೇಹಿತರು',
+      emergencyPhone: 'ತುರ್ತು ಸಂಪರ್ಕ ಫೋನ್',
+      emergencyPhonePlaceholder: 'ಉದಾ., +91 9876543210',
+      additionalNotes: 'ಹೆಚ್ಚುವರಿ ಗರ್ಭಧಾರಣಾ ಟಿಪ್ಪಣಿಗಳು',
+      additionalNotesPlaceholder:
+        'ಮುಂದಿನ ಭೇಟಿಗೆ ವೈಯಕ್ತಿಕ ಪ್ರಶ್ನೆಗಳು ಅಥವಾ ಆರಾಮ ಟಿಪ್ಪಣಿಗಳು...',
+      demoNote: 'ಆಫ್‌ಲೈನ್ ಅನ್ವೇಷಣೆಗಾಗಿ ಕಾಲ್ಪನಿಕ ಡೆಮೊ ಪ್ರೊಫೈಲ್.',
+      previewTitle:
+        'ಮಾಹಿತಿಪೂರ್ಣ ಅಂದಾಜು ಪೂರ್ವವೀಕ್ಷಣೆ (ವೈದ್ಯಕೀಯ ದೃಢೀಕರಣವಲ್ಲ)',
+      previewDatingMethod: 'ದಿನಾಂಕ ಲೆಕ್ಕಾಚಾರ ವಿಧಾನ',
+      estimatedGestationalAge: 'ಅಂದಾಜು ಗರ್ಭಾವಸ್ಥೆಯ ವಯಸ್ಸು',
+      weeksDays: '{weeks} ವಾರಗಳು, {days} ದಿನಗಳು',
+      estimatedTrimester: 'ಅಂದಾಜು ತ್ರೈಮಾಸಿಕ',
+      trimesterValue: 'ತ್ರೈಮಾಸಿಕ {trimester}',
+      dueDateClinician: 'ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ (ವೈದ್ಯರ ನಮೂದು)',
+      dueDateLmp:
+        'ಅಂದಾಜು ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ (LMP + 280 ದಿನ)',
+      disclaimer:
+        'LMP (+280 ದಿನಗಳು) ಆಧರಿತ ಲೆಕ್ಕಾಚಾರಗಳು ಮಾಹಿತಿಪೂರ್ಣ ಅಂದಾಜುಗಳು ಮಾತ್ರ ಮತ್ತು ವೈದ್ಯಕೀಯ ದಿನಾಂಕ ನಿರ್ಣಯ ಅಥವಾ ವೃತ್ತಿಪರ ವೈದ್ಯಕೀಯ ಮಾರ್ಗದರ್ಶನಕ್ಕೆ ಪರ್ಯಾಯವಲ್ಲ.',
+      cancel: 'ರದ್ದುಮಾಡಿ',
+      saveCta: 'ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ',
+      updateCta: 'ಗರ್ಭಧಾರಣಾ ಪ್ರೊಫೈಲ್ ನವೀಕರಿಸಿ',
+      validation: {
+        fullNameRequired: 'ಪೂರ್ಣ ಹೆಸರು ಅಗತ್ಯವಿದೆ.',
+        fullNameMin:
+          'ದಯವಿಟ್ಟು ಹೆಸರಿನಲ್ಲಿ ಕನಿಷ್ಠ 2 ಅಕ್ಷರಗಳನ್ನು ನಮೂದಿಸಿ.',
+        dobRequired: 'ಹುಟ್ಟಿದ ದಿನಾಂಕ ಅಗತ್ಯವಿದೆ.',
+        dobInvalid:
+          'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಹುಟ್ಟಿದ ದಿನಾಂಕವನ್ನು ನಮೂದಿಸಿ.',
+        dobFuture: 'ಹುಟ್ಟಿದ ದಿನಾಂಕ ಭವಿಷ್ಯದಲ್ಲಿರಬಾರದು.',
+        lmpRequired: 'ಕೊನೆಯ ಮಾಸಿಕ (LMP) ದಿನಾಂಕ ಅಗತ್ಯವಿದೆ.',
+        lmpInvalid:
+          'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ LMP ದಿನಾಂಕವನ್ನು ನಮೂದಿಸಿ.',
+        lmpFuture: 'LMP ದಿನಾಂಕ ಭವಿಷ್ಯದಲ್ಲಿರಬಾರದು.',
+        lmpAfterDob:
+          'LMP ದಿನಾಂಕ ಹುಟ್ಟಿದ ದಿನಾಂಕದ ನಂತರವಿರಬೇಕು.',
+        bloodGroupInvalid:
+          'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ರಕ್ತ ಗುಂಪನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
+        phoneInvalid:
+          'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ (10 ರಿಂದ 15 ಅಂಕಿಗಳು, ಉದಾ. +91 9876543210).',
+        dueDateInvalid:
+          'ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ನಿರೀಕ್ಷಿತ ದಿನಾಂಕವನ್ನು ನಮೂದಿಸಿ.',
+        dueDateAfterLmp:
+          'ವೈದ್ಯರು ನೀಡಿದ ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ LMP ದಿನಾಂಕದ ನಂತರವಿರಬೇಕು.',
+      },
+    },
+    weeklyInfo: {
+      subtitle: 'ತ್ರೈಮಾಸಿಕ {trimester} • {status}',
+      statusCurrent: 'ಪ್ರಸ್ತುತ ವಾರ',
+      statusCompleted: 'ಪೂರ್ಣಗೊಂಡ ವಾರ',
+      statusUpcoming: 'ಮುಂಬರುವ ವಾರ',
+      placeholderBadge: 'ಪ್ಲೇಸ್‌ಹೋಲ್ಡರ್ ವಿಷಯ',
+      educationalOverview: 'ಶೈಕ್ಷಣಿಕ ಅವಲೋಕನ',
+      bodyChanges: 'ಸಾಮಾನ್ಯ ದೇಹದ ಬದಲಾವಣೆಗಳು',
+      pregnancyInfo: 'ಸಾಮಾನ್ಯ ಗರ್ಭಧಾರಣಾ ಮಾಹಿತಿ',
+      questionsTitle: 'ಆರೋಗ್ಯ ತಜ್ಞರೊಂದಿಗೆ ಚರ್ಚಿಸಬೇಕಾದ ಪ್ರಶ್ನೆಗಳು',
+      disclaimer:
+        'ಸಾಮಾನ್ಯ ಉಲ್ಲೇಖಕ್ಕಾಗಿ ಮಾತ್ರ ಕಾಲ್ಪನಿಕ ಪ್ಲೇಸ್‌ಹೋಲ್ಡರ್ ಶೈಕ್ಷಣಿಕ ಟಿಪ್ಪಣಿಗಳು. ಇದು ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ, ಔಷಧ ಚೀಟಿ ಅಥವಾ ವೈದ್ಯಕೀಯ ದೃಢೀಕರಣವಲ್ಲ.',
+    },
+    assistant: {
+      title: 'ಆಫ್‌ಲೈನ್ ಆರೋಗ್ಯ ಸಹಾಯಕ',
+      shortTitle: 'ಆಫ್‌ಲೈನ್ ಸಹಾಯಕ',
+      subtitle:
+        'ಸ್ಥಳೀಯ ಹಂತ 1 ಮಾಹಿತಿ ಸಹಾಯಕ • ಬಾಹ್ಯ AI API ಇಲ್ಲ',
+      subtitleShort: 'ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಮಾಹಿತಿ',
+      onDeviceBadge: '100% ಸಾಧನದಲ್ಲಿ',
+      infoNotice:
+        'ಸಾಮಾನ್ಯ ಮಾಹಿತಿಪೂರ್ಣ ಉತ್ತರಗಳು ಮಾತ್ರ. ಇದು ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ ನೀಡುವುದಿಲ್ಲ, ಔಷಧಿಗಳನ್ನು ಸೂಚಿಸುವುದಿಲ್ಲ ಅಥವಾ ಅರ್ಹ ವೈದ್ಯಕೀಯ ಆರೈಕೆಗೆ ಪರ್ಯಾಯವಲ್ಲ.',
+      guideName: 'ಸಹೇಲಿ ಸ್ಥಳೀಯ ಮಾರ್ಗದರ್ಶಿ',
+      welcome:
+        'ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಆಫ್‌ಲೈನ್ ಆರೋಗ್ಯ ಸಂಗಾತಿ ಪೂರ್ವವೀಕ್ಷಣೆ. SAHELI OFFLINE ಬಳಕೆ, ನೀರಿನ ಸೇವನೆ ಟ್ರ್ಯಾಕಿಂಗ್ ಅಥವಾ ಚಕ್ರ ಮತ್ತು ತಪಾಸಣೆ ಟಿಪ್ಪಣಿಗಳನ್ನು ವ್ಯವಸ್ಥಿತಗೊಳಿಸುವ ಬಗ್ಗೆ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆ ಕೇಳಿ. (ಬಾಹ್ಯ AI API ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ; ನಾನು ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ ಅಥವಾ ಔಷಧ ಸಲಹೆ ನೀಡುವುದಿಲ್ಲ.)',
+      fallback:
+        'ನಾನು ಬಾಹ್ಯ AI API ಇಲ್ಲದೆ ಹಂತ 1 ಆಫ್‌ಲೈನ್ ಮೋಡ್‌ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದೇನೆ. ನಾನು ಲಕ್ಷಣಗಳನ್ನು ನಿರ್ಣಯಿಸಲು ಅಥವಾ ಔಷಧಿಗಳನ್ನು ಸೂಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಆಫ್‌ಲೈನ್ ಸಂಗ್ರಹಣೆ, ನೀರಿನ ಸೇವನೆ ಟ್ರ್ಯಾಕಿಂಗ್, ಚಕ್ರ ಕ್ಯಾಲೆಂಡರ್ ಹಂತಗಳು ಅಥವಾ ಅರ್ಹ ಆರೋಗ್ಯ ತಜ್ಞರಿಗೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಸಿದ್ಧಪಡಿಸುವ ಬಗ್ಗೆ ಕೇಳಬಹುದು.',
+      topics: {
+        offlineHow: {
+          label: 'ಸಹೇಲಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?',
+          response:
+            'SAHELI OFFLINE Service Worker ಬಳಸಿ ಅಪ್ಲಿಕೇಶನ್ ಪುಟಗಳನ್ನು ಕ್ಯಾಶ್ ಮಾಡುತ್ತದೆ ಮತ್ತು ನಿಮ್ಮ ಡೆಮೊ ಪ್ರೊಫೈಲ್, ನೀರಿನ ಸೇವನೆ ದಾಖಲೆಗಳು, ಚಕ್ರ ನಮೂದುಗಳು ಮತ್ತು ಆರೋಗ್ಯ ಟಿಪ್ಪಣಿಗಳನ್ನು IndexedDB ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸುತ್ತದೆ. ಒಮ್ಮೆ ಲೋಡ್ ಆದ ನಂತರ, ಮುಖ್ಯ ಪುಟಗಳು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲದೆಯೂ ಲಭ್ಯವಿರುತ್ತವೆ.',
+        },
+        hydration: {
+          label: 'ದೈನಂದಿನ ನೀರಿನ ಸೇವನೆಯ ಸಾಮಾನ್ಯ ಅಭ್ಯಾಸಗಳು',
+          response:
+            'ಹತ್ತಿರ ನೀರಿನ ಬಾಟಲಿ ಇಟ್ಟುಕೊಂಡು ದಿನವಿಡೀ ಗ್ಲಾಸ್‌ಗಳನ್ನು ದಾಖಲಿಸುವುದು ದೈನಂದಿನ ನೀರಿನ ಸೇವನೆಯ ಅಭ್ಯಾಸಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ವೈಯಕ್ತಿಕ ದ್ರವ ಸೇವನೆಯ ಗುರಿಗಳಿಗಾಗಿ—ವಿಶೇಷವಾಗಿ ಗರ್ಭಧಾರಣೆಯ ಸಮಯದಲ್ಲಿ—ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸ್ಥಳೀಯ ಆರೋಗ್ಯ ಪೂರೈಕೆದಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+        },
+        cyclePhases: {
+          label: 'ಮಾಸಿಕ ಚಕ್ರದ ಹಂತಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು',
+          response:
+            'ಸಾಮಾನ್ಯ ಮಾಸಿಕ ಕ್ಯಾಲೆಂಡರ್ ಅನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ನಾಲ್ಕು ಹಂತಗಳಲ್ಲಿ ವಿವರಿಸಲಾಗುತ್ತದೆ: ಮಾಸಿಕ (ರಕ್ತಸ್ರಾವದ ದಿನಗಳು), ಫಾಲಿಕ್ಯುಲರ್ (ಮಾಸಿಕ ಮತ್ತು ಮಧ್ಯ-ಚಕ್ರದ ನಡುವೆ), ಅಂಡೋತ್ಪತ್ತಿ (ಮಧ್ಯ-ಚಕ್ರದ ಅವಧಿ) ಮತ್ತು ಲೂಟಿಯಲ್ (ಮಾಸಿಕದ ಮೊದಲು ದಿನಗಳು). ದಿನಾಂಕಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದು ನಿಮ್ಮ ಸ್ವಂತ ಮಾದರಿಗಳನ್ನು ಗಮನಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.',
+        },
+        clinicPrep: {
+          label: 'ಕ್ಲಿನಿಕ್ ಭೇಟಿಗೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಸಿದ್ಧಪಡಿಸುವುದು',
+          response:
+            'ನಿಯಮಿತ ತಪಾಸಣೆಗೆ ಮೊದಲು, ನಿಮ್ಮ ಕೊನೆಯ ಚಕ್ರದ ದಿನಾಂಕ ಅಥವಾ ಪ್ರಸ್ತುತ ಗರ್ಭಧಾರಣಾ ವಾರ, ನೀವು ದಾಖಲಿಸಿದ ಆರಾಮ ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಅರ್ಹ ಆರೋಗ್ಯ ತಜ್ಞರೊಂದಿಗೆ ಚರ್ಚಿಸಲು ಬಯಸುವ 2–3 ಪ್ರಶ್ನೆಗಳನ್ನು ಬರೆದಿಟ್ಟುಕೊಳ್ಳುವುದು ಸಹಾಯಕವಾಗಬಹುದು.',
+        },
+      },
+    },
+    trimesterOverview: {
+      title: 'ತ್ರೈಮಾಸಿಕ ಅವಲೋಕನ',
+      subtitle:
+        'ಪ್ರಸ್ತುತ ತ್ರೈಮಾಸಿಕವನ್ನು ಇದರ ಆಧಾರದಲ್ಲಿ ಹೈಲೈಟ್ ಮಾಡಲಾಗಿದೆ: {method}',
+      currentBadge: 'ಪ್ರಸ್ತುತ',
+      milestoneNote: 'ಪ್ರಸ್ತುತ ಮೈಲಿಗಲ್ಲು ಟಿಪ್ಪಣಿ',
+      cards: {
+        first: {
+          title: 'ಮೊದಲ ತ್ರೈಮಾಸಿಕ',
+          weeks: 'ವಾರ 1–13',
+          summary:
+            '14 ಪೂರ್ಣ ವಾರಗಳ ಮೊದಲು. LMP ಆಧಾರಿತ ಅಂದಾಜುಗಳು, ನಿಯಮಿತ ಪ್ರಸವಪೂರ್ವ ನೋಂದಣಿ ಮತ್ತು ದೈನಂದಿನ ವಿಶ್ರಾಂತಿಯ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸುತ್ತದೆ.',
+        },
+        second: {
+          title: 'ಎರಡನೇ ತ್ರೈಮಾಸಿಕ',
+          weeks: 'ವಾರ 14–27',
+          summary:
+            '14 ವಾರಗಳಿಂದ 28 ವಾರಗಳ ಮೊದಲುವರೆಗೆ. ಸ್ಥಿರ ನೀರಿನ ಸೇವನೆ ಅಭ್ಯಾಸಗಳು, ಭಂಗಿ ಆರಾಮ ಮತ್ತು ನಿಗದಿತ ಕ್ಲಿನಿಕ್ ಭೇಟಿಗಳ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸುತ್ತದೆ.',
+        },
+        third: {
+          title: 'ಮೂರನೇ ತ್ರೈಮಾಸಿಕ',
+          weeks: 'ವಾರ 28–40',
+          summary:
+            '28 ಪೂರ್ಣ ವಾರಗಳಿಂದ ಮುಂದೆ. ನಿಯಮಿತ ತಪಾಸಣೆ ಯೋಜನೆ, ತುರ್ತು ಸಂಪರ್ಕ ಸಿದ್ಧತೆ ಮತ್ತು ಆರಾಮ ವಿರಾಮಗಳ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸುತ್ತದೆ.',
+        },
+      },
+    },
+    pregnancyTimeline: {
+      title: 'ಗರ್ಭಧಾರಣಾ ಸಮಯರೇಖೆ (ವಾರ 1–40)',
+      subtitle:
+        'ಪ್ರಸ್ತುತ ವಾರ {week} ನಲ್ಲಿದ್ದೀರಿ • ಪ್ಲೇಸ್‌ಹೋಲ್ಡರ್ ಟಿಪ್ಪಣಿಗಳನ್ನು ನೋಡಲು ಯಾವುದೇ ವಾರವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ',
+      currentWeekCta: 'ಪ್ರಸ್ತುತ ವಾರ ({week})',
+      completed: 'ಪೂರ್ಣಗೊಂಡಿದೆ',
+      current: 'ಪ್ರಸ್ತುತ ವಾರ',
+      upcoming: 'ಮುಂಬರುವ',
+      filterAll: 'ಎಲ್ಲಾ (1–40)',
+      filterT1: 'T1 (1–13)',
+      filterT2: 'T2 (14–27)',
+      filterT3: 'T3 (28–40)',
+      weekShort: 'ವಾ{week}',
+      now: 'ಈಗ',
+      soon: 'ಶೀಘ್ರದಲ್ಲಿ',
+      weekAria: 'ವಾರ {week}, {status}',
+    },
+    pregnancyOverview: {
+      daysLeft: '{days} ದಿನಗಳು ಉಳಿದಿವೆ',
+      daysLeftPastDue:
+        '0 ದಿನಗಳು ಉಳಿದಿವೆ ({days} ದಿನ ತಡವಾಗಿದೆ)',
+      weeksDays: '{days} ದಿನ / 40 ವಾರ',
+      dueDateClinician: 'ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ (ವೈದ್ಯರು)',
+      dueDateLmp: 'ಅಂದಾಜು ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ (LMP)',
+      timelineProgress: 'ಅಂದಾಜು ಸಮಯರೇಖೆ ಪ್ರಗತಿ',
+      glasses: 'ಗ್ಲಾಸ್‌ಗಳು',
+      setUpProfile: 'ಪ್ರೊಫೈಲ್ ಸಿದ್ಧಪಡಿಸಿ',
+    },
     disclaimer: {
       title: 'ಮಾಹಿತಿಪೂರ್ಣ ಡೆಮೊ ಸೂಚನೆ',
       body: 'ಈ ಹಂತ 1 ಪೂರ್ವವೀಕ್ಷಣೆಯು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಲಾದ ಕಾಲ್ಪನಿಕ ಡೆಮೊ ಡೇಟಾವನ್ನು ಬಳಸುತ್ತದೆ. ಇದು ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ, ಔಷಧ ಸಲಹೆ ಅಥವಾ ವೈದ್ಯರಿಂದ ಅನುಮೋದಿತ ಸಲಹೆಯನ್ನು ನೀಡುವುದಿಲ್ಲ. ವೈದ್ಯಕೀಯ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಯಾವಾಗಲೂ ಅರ್ಹ ಆರೋಗ್ಯ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.',
@@ -2397,6 +3330,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
         'ನಿಮ್ಮ ಮನಸ್ಥಿತಿ, ಶಕ್ತಿ, ನಿದ್ರೆ ಮತ್ತು ವೈಯಕ್ತಿಕ ಟಿಪ್ಪಣಿಗಳನ್ನು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಉಳಿಸಿ.',
       historyTitle: 'ವಾರದ ಚೆಕ್-ಇನ್ ಇತಿಹಾಸ',
       historySubtitle: 'ದಿನಾಂಕದ ಕ್ರಮದಲ್ಲಿ ದಾಖಲೆಗಳು (ಹೊಸದು ಮೊದಲು).',
+      loadingHistory: 'ವಾರದ ಚೆಕ್-ಇನ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...',
       latestCardTitle: 'ಇತ್ತೀಚಿನ ವಾರದ ಚೆಕ್-ಇನ್',
       latestCardSubtitle: 'IndexedDB ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗಿದೆ',
       noProfileTitle: 'ಮೊದಲು ಗರ್ಭಧಾರಣೆ ಪ್ರೊಫೈಲ್ ಅಗತ್ಯವಿದೆ',

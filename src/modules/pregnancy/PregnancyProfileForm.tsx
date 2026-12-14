@@ -64,6 +64,8 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [storageErrorMsg, setStorageErrorMsg] = useState<string | null>(null);
   const { t } = useLanguage();
+  const copy = t.pregnancyProfile;
+  const validationMessages = copy.validation;
 
   const previewMetrics = useMemo(() => {
     const parsedLmp = parseIsoDateOnly(values.lmpDate);
@@ -85,7 +87,9 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
     const next = { ...values, [field]: value };
     setValues(next);
     if (submittedOnce) {
-      setErrors(validatePregnancyProfileForm(next, todayIso));
+      setErrors(
+        validatePregnancyProfileForm(next, todayIso, validationMessages)
+      );
     } else if (errors[field]) {
       const nextErrors = { ...errors };
       delete nextErrors[field];
@@ -103,7 +107,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
       emergencyContactName: 'Meera Kumari (Demo)',
       emergencyContactPhone: '+91 9876543210',
       clinicianDueDate: '',
-      additionalNotes: 'Fictional demo profile for offline exploration.',
+      additionalNotes: copy.demoNote,
     };
     setValues(demoValues);
     setErrors({});
@@ -114,7 +118,11 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
     if (isSubmitting) return;
     setSubmittedOnce(true);
     setStorageErrorMsg(null);
-    const validationErrors = validatePregnancyProfileForm(values, todayIso);
+    const validationErrors = validatePregnancyProfileForm(
+      values,
+      todayIso,
+      validationMessages
+    );
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
@@ -160,33 +168,27 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-rosebrand-100">
-                {mode === 'create'
-                  ? 'Welcome to Pregnancy Mode'
-                  : 'Edit Pregnancy Profile'}
+                {mode === 'create' ? copy.createWelcome : copy.editWelcome}
               </p>
               <h1 className="text-2xl font-extrabold">
-                {mode === 'create'
-                  ? 'Create Your Pregnancy Profile'
-                  : 'Update Your Pregnancy Profile'}
+                {mode === 'create' ? copy.createTitle : copy.editTitle}
               </h1>
             </div>
           </div>
           <DemoDataBanner />
         </div>
         <p className="mt-3 max-w-2xl text-sm text-rosebrand-50">
-          Enter your details below to calculate an LMP-based gestational week,
-          trimester, and estimated due date locally on your device. Please use
-          fictional demo information only.
+          {copy.intro}
         </p>
       </div>
 
       <SectionCard
         title={
           mode === 'create'
-            ? 'Pregnancy Profile Details'
-            : 'Update Saved Profile Details'
+            ? copy.createDetailsTitle
+            : copy.editDetailsTitle
         }
-        subtitle="Fields marked with * are required. Everything stays offline in IndexedDB."
+        subtitle={copy.detailsSubtitle}
         icon={<User className="h-5 w-5" />}
         action={
           <button
@@ -195,7 +197,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
             className="inline-flex items-center gap-1.5 rounded-full border border-rosebrand-200 bg-rosebrand-50 px-3.5 py-1.5 text-xs font-semibold text-rosebrand-700 transition-colors hover:bg-rosebrand-100"
           >
             <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Fill Demo Data</span>
+            <span>{copy.fillDemo}</span>
           </button>
         }
       >
@@ -210,10 +212,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 aria-hidden="true"
               />
               <div>
-                <p className="font-bold">
-                  Please fix {errorCount} validation{' '}
-                  {errorCount === 1 ? 'issue' : 'issues'} below:
-                </p>
+                <p className="font-bold">{copy.validationSummary}</p>
                 <ul className="mt-1 list-disc pl-4">
                   {allErrors.map((msg, idx) => (
                     <li key={idx}>{msg}</li>
@@ -230,7 +229,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 htmlFor="preg-full-name"
                 className="mb-1.5 block text-xs font-bold text-gray-700"
               >
-                Full Name <span className="text-rosebrand-600">*</span>
+                {copy.fullName} <span className="text-rosebrand-600">*</span>
               </label>
               <input
                 id="preg-full-name"
@@ -239,7 +238,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 required
                 value={values.fullName}
                 onChange={(e) => updateField('fullName', e.target.value)}
-                placeholder="e.g., Asha Devi (Demo)"
+                placeholder={copy.fullNamePlaceholder}
                 aria-invalid={Boolean(errors.fullName)}
                 aria-describedby={
                   errors.fullName ? 'preg-full-name-error' : undefined
@@ -266,7 +265,8 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 htmlFor="preg-dob"
                 className="mb-1.5 block text-xs font-bold text-gray-700"
               >
-                Date of Birth <span className="text-rosebrand-600">*</span>
+                {copy.dateOfBirth}{' '}
+                <span className="text-rosebrand-600">*</span>
               </label>
               <input
                 id="preg-dob"
@@ -302,7 +302,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 htmlFor="preg-lmp"
                 className="mb-1.5 block text-xs font-bold text-gray-700"
               >
-                Last Menstrual Period (LMP){' '}
+                {copy.lmp}{' '}
                 <span className="text-rosebrand-600">*</span>
               </label>
               <input
@@ -324,8 +324,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 }`}
               />
               <p id="preg-lmp-help" className="mt-1 text-[11px] text-gray-500">
-                First day of your last menstrual period (used to estimate +280
-                days).
+                {copy.lmpHelp}
               </p>
               {errors.lmpDate && (
                 <p
@@ -343,8 +342,10 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 htmlFor="preg-blood-group"
                 className="mb-1.5 block text-xs font-bold text-gray-700"
               >
-                Blood Group{' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                {copy.bloodGroup}{' '}
+                <span className="font-normal text-gray-400">
+                  {copy.optional}
+                </span>
               </label>
               <select
                 id="preg-blood-group"
@@ -357,7 +358,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
               >
                 {BLOOD_GROUP_OPTIONS.map((group) => (
                   <option key={group || 'none'} value={group}>
-                    {group ? group : 'Prefer not to specify / Unknown'}
+                    {group ? group : copy.bloodGroupUnknown}
                   </option>
                 ))}
               </select>
@@ -369,8 +370,10 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 htmlFor="preg-clinician-edd"
                 className="mb-1.5 block text-xs font-bold text-gray-700"
               >
-                Clinician-Provided Due Date{' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                {copy.clinicianDueDate}{' '}
+                <span className="font-normal text-gray-400">
+                  {copy.optional}
+                </span>
               </label>
               <input
                 id="preg-clinician-edd"
@@ -396,8 +399,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 id="preg-clinician-edd-help"
                 className="mt-1 text-[11px] text-gray-500"
               >
-                Stored separately from your LMP estimate if provided by your
-                clinic.
+                {copy.clinicianHelp}
               </p>
               {errors.clinicianDueDate && (
                 <p
@@ -415,8 +417,10 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 htmlFor="preg-emergency-name"
                 className="mb-1.5 block text-xs font-bold text-gray-700"
               >
-                Emergency Contact Name{' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                {copy.emergencyName}{' '}
+                <span className="font-normal text-gray-400">
+                  {copy.optional}
+                </span>
               </label>
               <input
                 id="preg-emergency-name"
@@ -426,7 +430,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 onChange={(e) =>
                   updateField('emergencyContactName', e.target.value)
                 }
-                placeholder="e.g., Family member or friend"
+                placeholder={copy.emergencyNamePlaceholder}
                 className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm focus:border-rosebrand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosebrand-200"
               />
             </div>
@@ -437,8 +441,10 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 htmlFor="preg-emergency-phone"
                 className="mb-1.5 block text-xs font-bold text-gray-700"
               >
-                Emergency Contact Phone{' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                {copy.emergencyPhone}{' '}
+                <span className="font-normal text-gray-400">
+                  {copy.optional}
+                </span>
               </label>
               <div className="relative">
                 <Phone
@@ -453,7 +459,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                   onChange={(e) =>
                     updateField('emergencyContactPhone', e.target.value)
                   }
-                  placeholder="e.g., +91 9876543210"
+                  placeholder={copy.emergencyPhonePlaceholder}
                   aria-invalid={Boolean(errors.emergencyContactPhone)}
                   aria-describedby={
                     errors.emergencyContactPhone
@@ -483,8 +489,10 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 htmlFor="preg-notes"
                 className="mb-1.5 block text-xs font-bold text-gray-700"
               >
-                Additional Pregnancy Notes{' '}
-                <span className="font-normal text-gray-400">(Optional)</span>
+                {copy.additionalNotes}{' '}
+                <span className="font-normal text-gray-400">
+                  {copy.optional}
+                </span>
               </label>
               <textarea
                 id="preg-notes"
@@ -492,7 +500,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 rows={3}
                 value={values.additionalNotes}
                 onChange={(e) => updateField('additionalNotes', e.target.value)}
-                placeholder="Personal questions for your next visit or comfort notes..."
+                placeholder={copy.additionalNotesPlaceholder}
                 className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm focus:border-rosebrand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosebrand-200"
               />
             </div>
@@ -504,33 +512,46 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rosebrand-800">
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 text-rosebrand-600" />
-                  <span>
-                    Informational Estimate Preview (Not Medical Confirmation)
-                  </span>
+                  <span>{copy.previewTitle}</span>
                 </div>
                 <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-rosebrand-700">
-                  Dating method: {previewMetrics.datingMethodLabel}
+                  {copy.previewDatingMethod}:{' '}
+                  {previewMetrics.dueDateSource === 'clinician'
+                    ? t.pregnancyTracker.datingMethodClinician
+                    : t.pregnancyTracker.datingMethodLmp}
                 </span>
               </div>
               <div className="mt-2.5 grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-3">
                 <div className="rounded-xl bg-white p-3">
-                  <p className="text-gray-500">Estimated Gestational Age</p>
+                  <p className="text-gray-500">
+                    {copy.estimatedGestationalAge}
+                  </p>
                   <p className="mt-0.5 font-bold text-gray-900">
-                    {previewMetrics.completedWeeks} weeks,{' '}
-                    {previewMetrics.remainingDaysInWeek} days
+                    {copy.weeksDays
+                      .replace(
+                        '{weeks}',
+                        String(previewMetrics.completedWeeks)
+                      )
+                      .replace(
+                        '{days}',
+                        String(previewMetrics.remainingDaysInWeek)
+                      )}
                   </p>
                 </div>
                 <div className="rounded-xl bg-white p-3">
-                  <p className="text-gray-500">Estimated Trimester</p>
+                  <p className="text-gray-500">{copy.estimatedTrimester}</p>
                   <p className="mt-0.5 font-bold text-gray-900">
-                    Trimester {previewMetrics.trimester}
+                    {copy.trimesterValue.replace(
+                      '{trimester}',
+                      String(previewMetrics.trimester)
+                    )}
                   </p>
                 </div>
                 <div className="rounded-xl bg-white p-3">
                   <p className="text-gray-500">
                     {previewMetrics.dueDateSource === 'clinician'
-                      ? 'Due Date (Clinician Entry)'
-                      : 'Est. Due Date (LMP + 280d)'}
+                      ? copy.dueDateClinician
+                      : copy.dueDateLmp}
                   </p>
                   <p className="mt-0.5 font-bold text-rosebrand-700">
                     {formatFriendlyDate(previewMetrics.activeDueDate)}
@@ -545,11 +566,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
               className="mt-0.5 h-4 w-4 shrink-0 text-rosebrand-600"
               aria-hidden="true"
             />
-            <p>
-              Calculations from LMP (+280 days) are informational estimates
-              only and do not replace clinical dating or professional medical
-              guidance.
-            </p>
+            <p>{copy.disclaimer}</p>
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
@@ -559,7 +576,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
                 onClick={onCancel}
                 className="rounded-full border border-gray-200 bg-white px-5 py-2.5 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50"
               >
-                Cancel
+                {copy.cancel}
               </button>
             )}
             <button
@@ -569,9 +586,7 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
             >
               <Save className="h-4 w-4" aria-hidden="true" />
               <span>
-                {mode === 'create'
-                  ? 'Save Pregnancy Profile'
-                  : 'Update Pregnancy Profile'}
+                {mode === 'create' ? copy.saveCta : copy.updateCta}
               </span>
             </button>
           </div>
@@ -580,4 +595,3 @@ export const PregnancyProfileForm: React.FC<PregnancyProfileFormProps> = ({
     </div>
   );
 };
-

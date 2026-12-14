@@ -193,6 +193,7 @@ export function resolveCheckInPregnancyWeek(params: {
 }): {
   pregnancyWeek: number;
   datingMethodLabel: string;
+  dueDateSource: 'clinician' | 'lmp';
   isPreservedHistoricalWeek: boolean;
 } {
   const trimmedDate = params.checkInDate.trim();
@@ -213,6 +214,7 @@ export function resolveCheckInPregnancyWeek(params: {
     return {
       pregnancyWeek: params.initialCheckIn.pregnancyWeek,
       datingMethodLabel: metrics.datingMethodLabel,
+      dueDateSource: metrics.dueDateSource,
       isPreservedHistoricalWeek: true,
     };
   }
@@ -220,6 +222,7 @@ export function resolveCheckInPregnancyWeek(params: {
   return {
     pregnancyWeek: metrics.completedWeeks,
     datingMethodLabel: metrics.datingMethodLabel,
+    dueDateSource: metrics.dueDateSource,
     isPreservedHistoricalWeek: false,
   };
 }

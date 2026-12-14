@@ -64,7 +64,7 @@ export const SymptomTrendsPanel: React.FC = () => {
   if (loading) {
     return (
       <div className="rounded-3xl border border-rosebrand-100 bg-white p-8 text-center text-sm text-gray-500 shadow-card">
-        Loading...
+        {t.status.loading}
       </div>
     );
   }

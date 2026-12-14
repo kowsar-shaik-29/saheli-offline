@@ -68,7 +68,7 @@ export const PregnancyTrackerPanel: React.FC = () => {
   if (loading) {
     return (
       <div className="rounded-3xl border border-rosebrand-100 bg-white p-8 text-center text-sm text-gray-500 shadow-card">
-        Loading your local pregnancy profile...
+        {t.pregnancyTracker.loading}
       </div>
     );
   }
@@ -80,8 +80,8 @@ export const PregnancyTrackerPanel: React.FC = () => {
     setIsEditing(false);
     setProfileSavedToast(
       wasEditing
-        ? 'Pregnancy profile updated locally in IndexedDB.'
-        : 'Pregnancy profile created and saved locally in IndexedDB.'
+        ? t.pregnancyTracker.profileUpdated
+        : t.pregnancyTracker.profileCreated
     );
     window.setTimeout(() => setProfileSavedToast(null), 3500);
   };
@@ -117,6 +117,11 @@ export const PregnancyTrackerPanel: React.FC = () => {
     );
   }
 
+  const datingMethodLabel =
+    metrics.dueDateSource === 'clinician'
+      ? t.pregnancyTracker.datingMethodClinician
+      : t.pregnancyTracker.datingMethodLmp;
+
   const activeSelectedWeek = selectedWeek ?? metrics.currentTimelineWeek;
   const latestCheckIn =
     weeklyCheckIns.find(
@@ -133,7 +138,7 @@ export const PregnancyTrackerPanel: React.FC = () => {
 
   const handleSaveMood = (e: React.FormEvent) => {
     e.preventDefault();
-    updatePregnancy({ moodNote: moodDraft.trim() || 'Feeling calm today' });
+    updatePregnancy({ moodNote: moodDraft.trim() || t.pregnancyTracker.feelingCalmToday });
     setSavedNotice(true);
     window.setTimeout(() => setSavedNotice(false), 2000);
   };
@@ -158,14 +163,16 @@ export const PregnancyTrackerPanel: React.FC = () => {
             </div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-rosebrand-100">
-                Namaste, {pregnancyProfile.fullName}
+                {t.pregnancyTracker.greeting}, {pregnancyProfile.fullName}
               </p>
               <h1 className="text-2xl font-extrabold">
-                Week {metrics.completedWeeks} ({metrics.completedWeeks}w{' '}
-                {metrics.remainingDaysInWeek}d) • Trimester {metrics.trimester}
+                {t.pregnancyTracker.week} {metrics.completedWeeks} (
+                {metrics.completedWeeks} {t.pregnancyTracker.weekShort}{' '}
+                {metrics.remainingDaysInWeek} {t.pregnancyTracker.dayShort}) •{' '}
+                {t.pregnancyTracker.trimester} {metrics.trimester}
               </h1>
               <p className="mt-0.5 text-xs text-rosebrand-100">
-                Dating method: {metrics.datingMethodLabel}
+                {t.pregnancyTracker.datingMethod}: {datingMethodLabel}
               </p>
             </div>
           </div>
@@ -175,36 +182,38 @@ export const PregnancyTrackerPanel: React.FC = () => {
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm">
             <p className="text-xs text-rosebrand-100">
-              Gestational Age ({metrics.dueDateSource === 'clinician' ? 'Clinician EDD' : 'LMP'})
+              {t.pregnancyTracker.gestationalAge} ({metrics.dueDateSource === 'clinician' ? t.pregnancyTracker.clinicianEdd : t.pregnancyTracker.lmp})
             </p>
             <p className="mt-0.5 text-base font-bold">
-              {metrics.completedWeeks} weeks, {metrics.remainingDaysInWeek} days
+              {metrics.completedWeeks} {t.pregnancyTracker.weeks}, {metrics.remainingDaysInWeek} {t.pregnancyTracker.days}
             </p>
             <p className="mt-0.5 text-[11px] text-rosebrand-100">
-              Updated for {formatFriendlyDate(todayIso)}
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm">
-            <p className="text-xs text-rosebrand-100">Current Trimester</p>
-            <p className="mt-0.5 text-base font-bold">
-              Trimester {metrics.trimester} of 3
-            </p>
-            <p className="mt-0.5 text-[11px] text-rosebrand-100">
-              {metrics.trimester === 1
-                ? 'Weeks 1–13'
-                : metrics.trimester === 2
-                  ? 'Weeks 14–27'
-                  : 'Weeks 28–40'}
+              {t.pregnancyTracker.updatedFor} {formatFriendlyDate(todayIso)}
             </p>
           </div>
 
           <div className="rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm">
             <p className="text-xs text-rosebrand-100">
-              Estimated Due Date (
+              {t.pregnancyTracker.currentTrimester}
+            </p>
+            <p className="mt-0.5 text-base font-bold">
+              {t.pregnancyTracker.trimester} {metrics.trimester} {t.pregnancyTracker.trimesterOf}
+            </p>
+            <p className="mt-0.5 text-[11px] text-rosebrand-100">
+              {metrics.trimester === 1
+                ? t.pregnancyTracker.trimesterRanges.first
+                : metrics.trimester === 2
+                  ? t.pregnancyTracker.trimesterRanges.second
+                  : t.pregnancyTracker.trimesterRanges.third}
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm">
+            <p className="text-xs text-rosebrand-100">
+              {t.pregnancyTracker.estimatedDueDate} (
               {metrics.dueDateSource === 'clinician'
-                ? 'Clinician-Provided'
-                : 'LMP Estimate'}
+                ? t.pregnancyTracker.clinicianProvided
+                : t.pregnancyTracker.lmpEstimate}
               )
             </p>
             <p className="mt-0.5 text-base font-bold">
@@ -212,7 +221,7 @@ export const PregnancyTrackerPanel: React.FC = () => {
             </p>
             {metrics.dueDateSource === 'clinician' && (
               <p className="mt-0.5 text-[11px] text-rosebrand-100">
-                LMP (+280d) reference:{' '}
+                {t.pregnancyTracker.lmp280Reference}:{' '}
                 {formatFriendlyDate(metrics.lmpEstimatedDueDate)}
               </p>
             )}
@@ -221,28 +230,28 @@ export const PregnancyTrackerPanel: React.FC = () => {
           <div className="rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm">
             <p className="text-xs text-rosebrand-100">
               {metrics.isPastDueDate
-                ? 'Days Past Estimated Due Date'
-                : 'Estimated Days Remaining'}
+                ? t.pregnancyTracker.daysPastDue
+                : t.pregnancyTracker.daysRemaining}
             </p>
             <p className="mt-0.5 text-base font-bold">
               {metrics.isPastDueDate
-                ? `${metrics.daysPastDueDate} ${metrics.daysPastDueDate === 1 ? 'day' : 'days'} past due date`
-                : `${metrics.daysRemaining} ${metrics.daysRemaining === 1 ? 'day' : 'days'} left`}
+                ? `${metrics.daysPastDueDate} ${t.pregnancyTracker.daysPastDueDate}`
+                : `${metrics.daysRemaining} ${t.pregnancyTracker.daysLeft}`}
             </p>
             <p className="mt-0.5 text-[11px] text-rosebrand-100">
               {metrics.isPastDueDate
-                ? `0 days remaining • Source: ${metrics.dueDateSource === 'clinician'
-                  ? 'Clinician-Provided'
-                  : 'LMP Estimate'
+                ? `0 ${t.pregnancyTracker.daysLeft} • ${t.pregnancyTracker.source}: ${metrics.dueDateSource === 'clinician'
+                  ? t.pregnancyTracker.clinicianProvided
+                  : t.pregnancyTracker.lmpEstimate
                 }`
-                : `${metrics.totalElapsedDays} / 280 estimated days`}
+                : `${metrics.totalElapsedDays} / 280 ${t.pregnancyTracker.estimatedDays}`}
             </p>
           </div>
         </div>
 
         <div className="mt-5">
           <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
-            <span>Estimated Timeline Percentage (Elapsed Days / 280)</span>
+            <span>{t.pregnancyTracker.timelinePercentage}</span>
             <span>{metrics.progressPercentage}%</span>
           </div>
           <div
@@ -267,14 +276,14 @@ export const PregnancyTrackerPanel: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-rosebrand-700 shadow-sm transition-colors hover:bg-rosebrand-50"
           >
             <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Edit Pregnancy Profile</span>
+            <span>{t.pregnancyTracker.editProfile}</span>
           </button>
 
           <Link
             to="/pregnancy/check-in"
             className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-5 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
           >
-            <span>Continue to Weekly Check-In</span>
+            <span>{t.pregnancyTracker.continueCheckIn}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 
@@ -283,7 +292,7 @@ export const PregnancyTrackerPanel: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-5 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
           >
             <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Symptom History &amp; Trends</span>
+            <span>{t.pregnancyTracker.symptomHistory}</span>
           </Link>
 
           <Link
@@ -316,17 +325,14 @@ export const PregnancyTrackerPanel: React.FC = () => {
       {/* Feature 4: Trimester Information */}
       <TrimesterOverviewSection
         currentTrimester={metrics.trimester}
-        datingMethodLabel={metrics.datingMethodLabel}
+        datingMethodLabel={datingMethodLabel}
         milestoneNote={pregnancy.milestoneNote}
       />
 
       {/* Preserved Phase 2.1 Profile Details Card */}
       <SectionCard
-        title="Saved Pregnancy Profile"
-        subtitle={`Source of active due date: ${metrics.dueDateSource === 'clinician'
-            ? 'Clinician-provided date'
-            : 'LMP + 280 days estimate'
-          }`}
+        title={t.pregnancyTracker.savedProfile}
+        subtitle={`${t.pregnancyTracker.dueDateSource}: ${metrics.dueDateSource === 'clinician' ? t.pregnancyTracker.clinicianProvidedDate : t.pregnancyTracker.lmp280Estimate}`}
         icon={<UserCheck className="h-5 w-5" />}
         action={
           <button
@@ -335,43 +341,43 @@ export const PregnancyTrackerPanel: React.FC = () => {
             className="inline-flex items-center gap-1.5 rounded-full border border-rosebrand-200 bg-rosebrand-50 px-3.5 py-1.5 text-xs font-semibold text-rosebrand-700 hover:bg-rosebrand-100"
           >
             <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Edit</span>
+            <span>{t.pregnancyTracker.edit}</span>
           </button>
         }
       >
         <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-2xl bg-surface-pink p-3.5">
-            <dt className="text-xs font-medium text-gray-500">Full Name</dt>
+            <dt className="text-xs font-medium text-gray-500">{t.pregnancyTracker.fullName}</dt>
             <dd className="mt-0.5 font-bold text-gray-900">
               {pregnancyProfile.fullName}
             </dd>
           </div>
           <div className="rounded-2xl bg-surface-pink p-3.5">
-            <dt className="text-xs font-medium text-gray-500">Date of Birth</dt>
+            <dt className="text-xs font-medium text-gray-500">{t.pregnancyTracker.dateOfBirth}</dt>
             <dd className="mt-0.5 font-bold text-gray-900">
               {formatFriendlyDate(pregnancyProfile.dateOfBirth)}
             </dd>
           </div>
           <div className="rounded-2xl bg-surface-pink p-3.5">
             <dt className="text-xs font-medium text-gray-500">
-              Last Menstrual Period (LMP)
+              {t.pregnancyTracker.lastMenstrualPeriod}
             </dt>
             <dd className="mt-0.5 font-bold text-gray-900">
               {formatFriendlyDate(pregnancyProfile.lmpDate)}
             </dd>
           </div>
           <div className="rounded-2xl bg-surface-muted p-3.5">
-            <dt className="text-xs font-medium text-gray-500">Blood Group</dt>
+            <dt className="text-xs font-medium text-gray-500">{t.pregnancyTracker.bloodGroup}</dt>
             <dd className="mt-0.5 font-bold text-gray-900">
-              {pregnancyProfile.bloodGroup || 'Not specified'}
+              {pregnancyProfile.bloodGroup || t.pregnancyTracker.notSpecified}
             </dd>
           </div>
           <div className="rounded-2xl bg-surface-muted p-3.5">
             <dt className="text-xs font-medium text-gray-500">
-              Emergency Contact
+              {t.pregnancyTracker.emergencyContact}
             </dt>
             <dd className="mt-0.5 font-bold text-gray-900">
-              {pregnancyProfile.emergencyContactName || 'Not specified'}
+              {pregnancyProfile.emergencyContactName || t.pregnancyTracker.notSpecified}
               {pregnancyProfile.emergencyContactPhone && (
                 <span className="mt-0.5 flex items-center gap-1 text-xs font-medium text-gray-600">
                   <Phone className="h-3 w-3" aria-hidden="true" />
@@ -382,18 +388,18 @@ export const PregnancyTrackerPanel: React.FC = () => {
           </div>
           <div className="rounded-2xl bg-surface-muted p-3.5">
             <dt className="text-xs font-medium text-gray-500">
-              LMP Estimate vs Clinician Date
+              {t.pregnancyTracker.lmpVsClinician}
             </dt>
             <dd className="mt-0.5 text-xs font-semibold text-gray-800">
-              LMP + 280d: {formatFriendlyDate(metrics.lmpEstimatedDueDate)}
+              {t.pregnancyTracker.lmp280Reference}: {formatFriendlyDate(metrics.lmpEstimatedDueDate)}
               {pregnancyProfile.clinicianDueDate ? (
                 <span className="block text-rosebrand-700">
-                  Clinician:{' '}
+                  {t.pregnancyTracker.clinician}:{' '}
                   {formatFriendlyDate(pregnancyProfile.clinicianDueDate)}
                 </span>
               ) : (
                 <span className="block text-gray-500">
-                  No clinician date entered
+                  {t.pregnancyTracker.noClinicianDate}
                 </span>
               )}
             </dd>
@@ -402,7 +408,7 @@ export const PregnancyTrackerPanel: React.FC = () => {
 
         {pregnancyProfile.additionalNotes && (
           <div className="mt-3 rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3 text-xs text-gray-700">
-            <span className="font-bold text-gray-900">Notes: </span>
+            <span className="font-bold text-gray-900">{t.pregnancyTracker.notes}: </span>
             {pregnancyProfile.additionalNotes}
           </div>
         )}
@@ -413,9 +419,7 @@ export const PregnancyTrackerPanel: React.FC = () => {
             aria-hidden="true"
           />
           <p>
-            All week, trimester, and due date calculations shown here are
-            informational estimates (not clinical confirmation or medical
-            diagnosis).
+            {t.pregnancyTracker.informationalDisclaimer}
           </p>
         </div>
       </SectionCard>
@@ -423,8 +427,8 @@ export const PregnancyTrackerPanel: React.FC = () => {
       {/* Preserved Phase 1 Daily Hydration & Comfort Logs */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <SectionCard
-          title="Daily Hydration Log"
-          subtitle="Saved locally in IndexedDB"
+          title={t.pregnancyTracker.hydrationTitle}
+          subtitle={t.pregnancyTracker.savedLocallyIndexedDb}
           icon={<Droplets className="h-5 w-5" />}
         >
           <div className="flex items-center justify-between rounded-2xl bg-surface-pink p-4">
@@ -432,11 +436,11 @@ export const PregnancyTrackerPanel: React.FC = () => {
               <p className="text-3xl font-extrabold text-rosebrand-700">
                 {pregnancy.dailyWaterGlasses}{' '}
                 <span className="ml-1 text-sm font-semibold text-gray-500">
-                  / {pregnancy.targetWaterGlasses} glasses
+                  / {pregnancy.targetWaterGlasses} {t.pregnancyTracker.glasses}
                 </span>
               </p>
               <p className="mt-1 text-xs text-gray-600">
-                Tap + or − to update today’s hydration count offline.
+                {t.pregnancyTracker.hydrationInstruction}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -461,31 +465,31 @@ export const PregnancyTrackerPanel: React.FC = () => {
         </SectionCard>
 
         <SectionCard
-          title="Personal Mood & Comfort Note"
-          subtitle="Private reflection stored on this device"
+          title={t.pregnancyTracker.moodTitle}
+          subtitle={t.pregnancyTracker.privateReflection}
           icon={<Smile className="h-5 w-5" />}
         >
           <form onSubmit={handleSaveMood} className="space-y-3">
             <label htmlFor="mood-note" className="sr-only">
-              Personal mood note
+              {t.pregnancyTracker.moodLabel}
             </label>
             <input
               id="mood-note"
               type="text"
               value={moodDraft}
               onChange={(e) => setMoodDraft(e.target.value)}
-              placeholder="How are you feeling today?"
+              placeholder={t.pregnancyTracker.moodPlaceholder}
               className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-900 focus:border-rosebrand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosebrand-200"
             />
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-emerald-700">
-                {savedNotice ? 'Saved locally on device.' : ''}
+                {savedNotice ? t.pregnancyTracker.savedLocally : ''}
               </span>
               <button
                 type="submit"
                 className="rounded-full bg-rosebrand-600 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-rosebrand-700"
               >
-                Save Note
+                {t.pregnancyTracker.saveNote}
               </button>
             </div>
           </form>

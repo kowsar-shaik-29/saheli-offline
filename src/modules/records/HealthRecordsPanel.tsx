@@ -274,7 +274,11 @@ export const HealthRecordsPanel: React.FC = () => {
                   key={tag}
                   className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[11px] font-medium text-gray-600"
                 >
-                  {tag}
+                  {tag === 'Local Entry'
+                    ? t.healthRecords.localEntryTag
+                    : (categoryLabels[
+                        tag as HealthRecordItem['category']
+                      ] ?? tag)}
                 </span>
               ))}
             </div>

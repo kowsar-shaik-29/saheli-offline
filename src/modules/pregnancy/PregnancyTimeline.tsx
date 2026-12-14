@@ -23,6 +23,7 @@ export const PregnancyTimeline: React.FC<PregnancyTimelineProps> = ({
 }) => {
   const [filter, setFilter] = useState<TrimesterFilter>('all');
   const { t } = useLanguage();
+  const copy = t.pregnancyTimeline;
 
   const visibleWeeks = ALL_WEEKS.filter((w) => {
     if (filter === 1) return w < 14;
@@ -31,10 +32,17 @@ export const PregnancyTimeline: React.FC<PregnancyTimelineProps> = ({
     return true;
   });
 
+  const statusLabel = (status: 'completed' | 'current' | 'upcoming') =>
+    status === 'completed'
+      ? copy.completed
+      : status === 'current'
+        ? copy.current
+        : copy.upcoming;
+
   return (
     <SectionCard
-      title="Pregnancy Timeline (Weeks 1–40)"
-      subtitle={`Currently at Week ${currentTimelineWeek} • Tap any week to view placeholder notes`}
+      title={copy.title}
+      subtitle={copy.subtitle.replace('{week}', String(currentTimelineWeek))}
       icon={<CalendarDays className="h-5 w-5" />}
       action={
         selectedWeek !== currentTimelineWeek ? (
@@ -44,7 +52,12 @@ export const PregnancyTimeline: React.FC<PregnancyTimelineProps> = ({
             className="inline-flex items-center gap-1.5 rounded-full bg-rosebrand-50 px-3.5 py-1.5 text-xs font-semibold text-rosebrand-700 transition-colors hover:bg-rosebrand-100"
           >
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Current Week ({currentTimelineWeek})</span>
+            <span>
+              {copy.currentWeekCta.replace(
+                '{week}',
+                String(currentTimelineWeek)
+              )}
+            </span>
           </button>
         ) : undefined
       }
@@ -54,15 +67,15 @@ export const PregnancyTimeline: React.FC<PregnancyTimelineProps> = ({
         <div className="flex flex-wrap items-center gap-3 text-xs text-gray-600">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-full bg-rosebrand-100 ring-1 ring-rosebrand-300" />
-            Completed
+            {copy.completed}
           </span>
           <span className="inline-flex items-center gap-1.5 font-semibold text-rosebrand-700">
             <span className="h-3 w-3 rounded-full bg-rosebrand-600" />
-            Current Week
+            {copy.current}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-full border border-gray-300 bg-gray-50" />
-            Upcoming
+            {copy.upcoming}
           </span>
         </div>
 
@@ -73,10 +86,10 @@ export const PregnancyTimeline: React.FC<PregnancyTimelineProps> = ({
         >
           {(
             [
-              { key: 'all', label: 'All (1–40)' },
-              { key: 1, label: 'T1 (1–13)' },
-              { key: 2, label: 'T2 (14–27)' },
-              { key: 3, label: 'T3 (28–40)' },
+              { key: 'all', label: copy.filterAll },
+              { key: 1, label: copy.filterT1 },
+              { key: 2, label: copy.filterT2 },
+              { key: 3, label: copy.filterT3 },
             ] as const
           ).map((item) => {
             const active = filter === item.key;
@@ -123,14 +136,16 @@ export const PregnancyTimeline: React.FC<PregnancyTimelineProps> = ({
               type="button"
               role="option"
               aria-selected={isSelected}
-              aria-label={`Week ${weekNum}, ${status}`}
+              aria-label={copy.weekAria
+                .replace('{week}', String(weekNum))
+                .replace('{status}', statusLabel(status))}
               onClick={() => onSelectWeek(weekNum)}
               className={`relative flex flex-col items-center justify-center rounded-2xl border py-2.5 text-xs font-bold transition-all ${styleClasses} ${isSelected
                   ? 'ring-2 ring-rosebrand-700 ring-offset-2'
                   : ''
                 }`}
             >
-              <span>W{weekNum}</span>
+              <span>{copy.weekShort.replace('{week}', String(weekNum))}</span>
               {status === 'completed' && (
                 <Check
                   className="mt-0.5 h-3 w-3 text-rosebrand-600"
@@ -139,12 +154,12 @@ export const PregnancyTimeline: React.FC<PregnancyTimelineProps> = ({
               )}
               {status === 'current' && (
                 <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-rosebrand-100">
-                  Now
+                  {copy.now}
                 </span>
               )}
               {status === 'upcoming' && (
                 <span className="mt-0.5 text-[9px] font-medium text-gray-400">
-                  Soon
+                  {copy.soon}
                 </span>
               )}
             </button>

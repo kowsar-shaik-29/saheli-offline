@@ -25,27 +25,30 @@ export const WeeklyInfoCard: React.FC<WeeklyInfoCardProps> = ({
   completedWeeks,
   onSelectWeek,
 }) => {
-  const { t } = useLanguage();
-  const info = getWeeklyPregnancyInfo(selectedWeek);
+  const { t, language } = useLanguage();
+  const copy = t.weeklyInfo;
+  const info = getWeeklyPregnancyInfo(selectedWeek, language);
   const status = getTimelineWeekStatus(selectedWeek, completedWeeks);
 
   const statusLabel =
     status === 'current'
-      ? 'Current Week'
+      ? copy.statusCurrent
       : status === 'completed'
-        ? 'Completed Week'
-        : 'Upcoming Week';
+        ? copy.statusCompleted
+        : copy.statusUpcoming;
 
   return (
     <SectionCard
       title={info.title}
-      subtitle={`Trimester ${info.trimester} • ${statusLabel}`}
+      subtitle={copy.subtitle
+        .replace('{trimester}', String(info.trimester))
+        .replace('{status}', statusLabel)}
       icon={<BookOpen className="h-5 w-5" />}
       action={
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1 rounded-full border border-rosebrand-200 bg-rosebrand-50 px-2.5 py-1 text-[11px] font-semibold text-rosebrand-700">
             <FlaskConical className="h-3 w-3" aria-hidden="true" />
-            Placeholder Content
+            {copy.placeholderBadge}
           </span>
           <div className="flex items-center gap-1">
             <button
@@ -73,7 +76,7 @@ export const WeeklyInfoCard: React.FC<WeeklyInfoCardProps> = ({
       <div className="space-y-4">
         <div className="rounded-2xl bg-surface-pink p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-rosebrand-700">
-            Educational Overview
+            {copy.educationalOverview}
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-gray-800">
             {info.educationalOverview}
@@ -87,7 +90,7 @@ export const WeeklyInfoCard: React.FC<WeeklyInfoCardProps> = ({
                 className="h-4 w-4 text-rosebrand-600"
                 aria-hidden="true"
               />
-              <span>General Body Changes</span>
+              <span>{copy.bodyChanges}</span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-gray-600">
               {info.generalBodyChanges}
@@ -100,7 +103,7 @@ export const WeeklyInfoCard: React.FC<WeeklyInfoCardProps> = ({
                 className="h-4 w-4 text-rosebrand-600"
                 aria-hidden="true"
               />
-              <span>General Pregnancy Information</span>
+              <span>{copy.pregnancyInfo}</span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-gray-600">
               {info.generalPregnancyInfo}
@@ -114,7 +117,7 @@ export const WeeklyInfoCard: React.FC<WeeklyInfoCardProps> = ({
               className="h-4 w-4 text-rosebrand-600"
               aria-hidden="true"
             />
-            <span>Questions to Discuss With a Healthcare Professional</span>
+            <span>{copy.questionsTitle}</span>
           </div>
           <ul className="mt-2.5 space-y-2 text-xs text-gray-700">
             {info.questionsForClinician.map((q, index) => (
@@ -132,8 +135,7 @@ export const WeeklyInfoCard: React.FC<WeeklyInfoCardProps> = ({
             aria-hidden="true"
           />
           <p>
-            Fictional placeholder educational notes for general reference only.
-            Not a medical diagnosis, prescription, or clinical confirmation.
+            {copy.disclaimer}
           </p>
         </div>
       </div>

@@ -62,7 +62,7 @@ export const WeeklyCheckInPage: React.FC = () => {
 
         {loading ? (
           <div className="rounded-3xl border border-rosebrand-100 bg-white p-8 text-center text-sm text-gray-500 shadow-card">
-            Loading...
+            {t.status.loading}
           </div>
         ) : !pregnancyProfile ? (
           <NoPregnancyProfileCard />

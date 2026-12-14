@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Bot,
   Info,
@@ -11,69 +11,119 @@ import { AssistantMessage } from '../../types';
 import { useLanguage } from '../../hooks/useLanguage';
 import { getCurrentTimestampLabel } from '../../utils/dateUtils';
 
+type TopicKey = 'offlineHow' | 'hydration' | 'cyclePhases' | 'clinicPrep';
+
 interface QuickTopic {
-  id: string;
+  id: TopicKey;
   label: string;
   keywords: string[];
   response: string;
 }
 
-const OFFLINE_TOPICS: QuickTopic[] = [
-  {
-    id: 'offline-how',
-    label: 'How does Saheli work offline?',
-    keywords: ['offline', 'internet', 'storage', 'indexeddb', 'sync'],
-    response:
-      'SAHELI OFFLINE caches its app pages using a Service Worker and saves your demo profile, hydration logs, cycle entries, and wellness notes locally in IndexedDB. Once loaded, core pages remain accessible without internet connectivity.',
-  },
-  {
-    id: 'hydration',
-    label: 'General daily hydration habits',
-    keywords: ['water', 'hydration', 'drink', 'fluid'],
-    response:
-      'Keeping a regular water bottle nearby and logging glasses throughout the day helps track daily hydration habits. For personal fluid intake targets—especially during pregnancy—please check with your local healthcare provider.',
-  },
-  {
-    id: 'cycle-phases',
-    label: 'Understanding menstrual cycle phases',
-    keywords: ['cycle', 'period', 'menstrual', 'phase', 'luteal', 'follicular'],
-    response:
-      'A typical menstrual calendar is often described across four phases: Menstrual (days of bleeding), Follicular (between period and mid-cycle), Ovulatory (mid-cycle window), and Luteal (pre-menstrual days). Tracking dates locally helps you notice your own patterns.',
-  },
-  {
-    id: 'clinic-prep',
-    label: 'Preparing questions for a clinic visit',
-    keywords: ['visit', 'clinic', 'checkup', 'questions', 'prepare'],
-    response:
-      'Before a routine check-in, it can help to write down your last cycle date or current pregnancy week, any comfort notes you recorded, and 2–3 questions you want to discuss with a qualified healthcare professional.',
-  },
+// Keyword sets are intentionally multilingual so the fully offline matcher
+// works regardless of the selected interface language.
+const TOPIC_KEYWORDS: Record<TopicKey, string[]> = {
+  offlineHow: [
+    'offline',
+    'internet',
+    'storage',
+    'indexeddb',
+    'sync',
+    'ऑफ़लाइन',
+    'इंटरनेट',
+    'संग्रह',
+    'ಆಫ್‌ಲೈನ್',
+    'ಇಂಟರ್ನೆಟ್',
+    'ಸಂಗ್ರಹ',
+  ],
+  hydration: [
+    'water',
+    'hydration',
+    'drink',
+    'fluid',
+    'पानी',
+    'जल',
+    'नमी',
+    'ನೀರು',
+    'ಜಲ',
+    'ದ್ರವ',
+  ],
+  cyclePhases: [
+    'cycle',
+    'period',
+    'menstrual',
+    'phase',
+    'luteal',
+    'follicular',
+    'चक्र',
+    'मासिक',
+    'चरण',
+    'ಚಕ್ರ',
+    'ಮಾಸಿಕ',
+    'ಹಂತ',
+  ],
+  clinicPrep: [
+    'visit',
+    'clinic',
+    'checkup',
+    'questions',
+    'prepare',
+    'क्लिनिक',
+    'प्रश्न',
+    'मुलाक़ात',
+    'ಕ್ಲಿನಿಕ್',
+    'ಪ್ರಶ್ನೆ',
+    'ಭೇಟಿ',
+  ],
+};
+
+const TOPIC_ORDER: TopicKey[] = [
+  'offlineHow',
+  'hydration',
+  'cyclePhases',
+  'clinicPrep',
 ];
-
-function buildOfflineReply(input: string): string {
-  const normalized = input.toLowerCase();
-
-  const matched = OFFLINE_TOPICS.find((topic) =>
-    topic.keywords.some((kw) => normalized.includes(kw))
-  );
-
-  if (matched) {
-    return matched.response;
-  }
-
-  return 'I am running locally in Phase 1 offline mode without external AI APIs. I cannot diagnose symptoms or recommend medicines. You can ask about offline storage, hydration tracking, cycle calendar phases, or preparing questions for a qualified healthcare professional.';
-}
 
 export const OfflineAssistantPanel: React.FC = () => {
   const { t } = useLanguage();
+  const copy = t.assistant;
+
+  const topics: QuickTopic[] = TOPIC_ORDER.map((key) => ({
+    id: key,
+    label: copy.topics[key].label,
+    keywords: TOPIC_KEYWORDS[key],
+    response: copy.topics[key].response,
+  }));
+
+  const buildOfflineReply = (input: string): string => {
+    const normalized = input.toLowerCase();
+
+    const matched = topics.find(
+      (topic) =>
+        normalized.includes(topic.label.toLowerCase()) ||
+        topic.keywords.some((kw) => normalized.includes(kw))
+    );
+
+    return matched ? matched.response : copy.fallback;
+  };
+
   const [messages, setMessages] = useState<AssistantMessage[]>([
     {
       id: 'msg-welcome',
       sender: 'assistant',
-      text: 'Namaste! I am your offline wellness companion preview. Ask a general question about using SAHELI OFFLINE, tracking hydration, or organizing cycle and check-in notes. (No external AI API is connected; I do not provide medical diagnoses or medicine advice.)',
+      text: copy.welcome,
       timestamp: getCurrentTimestampLabel(),
     },
   ]);
   const [inputValue, setInputValue] = useState('');
+
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].id === 'msg-welcome'
+        ? [{ ...prev[0], text: copy.welcome, timestamp: getCurrentTimestampLabel() }]
+        : prev
+    );
+  }, [copy.welcome]);
 
   const submitPrompt = (text: string) => {
     const trimmed = text.trim();
@@ -112,17 +162,15 @@ export const OfflineAssistantPanel: React.FC = () => {
             </div>
             <div>
               <h1 className="text-xl font-extrabold text-gray-900">
-                Offline Wellness Assistant
+                {copy.title}
               </h1>
-              <p className="text-xs text-gray-500">
-                Local Phase 1 informational helper • No external AI API
-              </p>
+              <p className="text-xs text-gray-500">{copy.subtitle}</p>
             </div>
           </div>
 
           <span className="inline-flex items-center gap-1.5 rounded-full bg-rosebrand-50 px-3 py-1 text-xs font-semibold text-rosebrand-700">
             <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
-            100% On-Device
+            {copy.onDeviceBadge}
           </span>
         </div>
 
@@ -131,15 +179,12 @@ export const OfflineAssistantPanel: React.FC = () => {
             className="mt-0.5 h-4 w-4 shrink-0 text-rosebrand-600"
             aria-hidden="true"
           />
-          <p>
-            General informational responses only. Does not generate medical
-            diagnoses, suggest medicines, or replace qualified clinical care.
-          </p>
+          <p>{copy.infoNotice}</p>
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {OFFLINE_TOPICS.map((topic) => (
+        {topics.map((topic) => (
           <button
             key={topic.id}
             type="button"
@@ -173,7 +218,7 @@ export const OfflineAssistantPanel: React.FC = () => {
                   {!isUser && (
                     <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold text-rosebrand-700">
                       <Bot className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Saheli Local Guide</span>
+                      <span>{copy.guideName}</span>
                     </div>
                   )}
                   <p>{msg.text}</p>
@@ -216,4 +261,3 @@ export const OfflineAssistantPanel: React.FC = () => {
     </div>
   );
 };
-

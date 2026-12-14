@@ -80,7 +80,7 @@ export const WeeklyCheckInForm: React.FC<WeeklyCheckInFormProps> = ({
 
   const {
     pregnancyWeek: effectivePregnancyWeek,
-    datingMethodLabel,
+    dueDateSource,
   } = useMemo(
     () =>
       resolveCheckInPregnancyWeek({
@@ -271,7 +271,9 @@ export const WeeklyCheckInForm: React.FC<WeeklyCheckInFormProps> = ({
                 {copy.weekUnit} {effectivePregnancyWeek}
               </p>
               <p className="mt-0.5 text-[11px] text-gray-500">
-                {datingMethodLabel}
+                {dueDateSource === 'clinician'
+                  ? t.pregnancyTracker.datingMethodClinician
+                  : t.pregnancyTracker.datingMethodLmp}
               </p>
             </div>
           </div>
